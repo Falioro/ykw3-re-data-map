@@ -196,6 +196,135 @@ def aes128_ctr_xor(data: bytes, key: bytes, nonce: bytes) -> bytes:
     return bytes(out)
 
 
+def aes128_ccm_decrypt(key: bytes, nonce: bytes, mac: bytes, ciphertext: bytes) -> bytes:
+    """Déchiffre et authentifie un flux AES-128-CCM (RFC 3610, L=15-len(nonce), AAD=vide, vérifié @ 0x00352FE8)."""
+    if len(nonce) != 12 or len(mac) != 16:
+        raise ValueError("YKW3 AES-128-CCM requires 12-byte nonce and 16-byte MAC")
+    rks = aes128_expand_key(key)
+    L = 3
+    M = 16
+    s0 = aes128_encrypt_block(bytes([L - 1]) + nonce + (0).to_bytes(L, "big"), rks)
+    t_expected = bytes(a ^ b for a, b in zip(mac, s0))
+    pt = bytearray(len(ciphertext))
+    for i in range(0, len(ciphertext), 16):
+        ai = bytes([L - 1]) + nonce + ((i // 16) + 1).to_bytes(L, "big")
+        si = aes128_encrypt_block(ai, rks)
+        chunk = ciphertext[i : i + 16]
+        for j, b in enumerate(chunk):
+            pt[i + j] = b ^ si[j]
+    flags = (((M - 2) // 2) << 3) | (L - 1)
+    x = aes128_encrypt_block(bytes([flags]) + nonce + len(pt).to_bytes(L, "big"), rks)
+    for i in range(0, len(pt), 16):
+        blk = bytes(pt[i : i + 16]).ljust(16, b"\x00")
+        x = aes128_encrypt_block(bytes(a ^ b for a, b in zip(x, blk)), rks)
+    if x != t_expected:
+        raise ValueError("AES-128-CCM MAC verification failed")
+    return bytes(pt)
+
+
+def aes128_ccm_encrypt(key: bytes, nonce: bytes, plaintext: bytes) -> tuple[bytes, bytes]:
+    """Chiffre en AES-128-CCM (RFC 3610, L=3, M=16, AAD=vide, vérifié @ 0x00353098) -> `(mac, ciphertext)`."""
+    if len(nonce) != 12:
+        raise ValueError("YKW3 AES-128-CCM requires 12-byte nonce")
+    rks = aes128_expand_key(key)
+    L = 3
+    M = 16
+    flags = (((M - 2) // 2) << 3) | (L - 1)
+    x = aes128_encrypt_block(bytes([flags]) + nonce + len(plaintext).to_bytes(L, "big"), rks)
+    for i in range(0, len(plaintext), 16):
+        blk = plaintext[i : i + 16].ljust(16, b"\x00")
+        x = aes128_encrypt_block(bytes(a ^ b for a, b in zip(x, blk)), rks)
+    s0 = aes128_encrypt_block(bytes([L - 1]) + nonce + (0).to_bytes(L, "big"), rks)
+    mac = bytes(a ^ b for a, b in zip(x, s0))
+    ct = bytearray(len(plaintext))
+    for i in range(0, len(plaintext), 16):
+        ai = bytes([L - 1]) + nonce + ((i // 16) + 1).to_bytes(L, "big")
+        si = aes128_encrypt_block(ai, rks)
+        chunk = plaintext[i : i + 16]
+        for j, b in enumerate(chunk):
+            ct[i + j] = b ^ si[j]
+    return mac, bytes(ct)
+
+
+def derive_game_yw_key(head_plain: bytes) -> bytes:
+    """Dérive la clé AES-128 (16 o) de `game%d.yw` depuis `head.yw` déchiffré (`0x007615E0..0x00761660`)."""
+    if len(head_plain) < 0x78:
+        raise ValueError("decrypted head.yw too short")
+    w0 = struct.unpack_from("<I", head_plain, 0x0C)[0]
+    slot_idx = struct.unpack_from("<I", head_plain, 0x10)[0]
+    slot = slot_idx - 1 if slot_idx != 0 else 0
+    slot_base = 0x20 + slot * 0xA8
+    w2 = struct.unpack_from("<I", head_plain, slot_base + 0x38)[0]
+    warmup = sum(struct.unpack_from("<6I", head_plain, slot_base + 0x40)) & 0xFF
+    seed = w0 ^ w2
+    st = [0x6C078966, 0xDD5254A5, 0xB9523B81, 0x03DF95B3]
+    if seed != 0:
+        x = seed & 0xFFFFFFFF
+        for i in range(3):
+            x = (((x ^ (x >> 30)) * 0x6C078965) + (i + 1)) & 0xFFFFFFFF
+            st[i] = x
+
+    def _step() -> int:
+        t = st[0] ^ ((st[0] << 11) & 0xFFFFFFFF)
+        t ^= t >> 8
+        w = st[3] ^ (st[3] >> 19) ^ t
+        st[0], st[1], st[2], st[3] = st[1], st[2], st[3], w
+        return w
+
+    for _ in range(warmup):
+        _step()
+    return bytes(_step() % 256 for _ in range(16))
+
+
+def decrypt_game_yw(game_buf: bytes, head_plain: bytes) -> bytes:
+    """Déchiffre `game%d.yw` (AES-128-CCM `0x00352FE8` + CRC-32 + `YWCipher` `0x00213E64`)."""
+    if len(game_buf) < 0x2C:
+        raise ValueError("game.yw buffer too short")
+    key = derive_game_yw_key(head_plain)
+    inner_enc = aes128_ccm_decrypt(key, game_buf[0:12], game_buf[16:32], game_buf[32:])
+    return decrypt_head_yw(inner_enc)
+
+
+def parse_save_sections(plain: bytes) -> list[dict[str, int | bool]]:
+    """Parse l'arbre complet des sections `0xFFFE` de `game%d.yw` déchiffré."""
+    pos = 0
+    depth = 0
+    sections: list[dict[str, int | bool]] = []
+    while pos + 4 <= len(plain):
+        magic = struct.unpack_from("<H", plain, pos)[0]
+        if magic == 0xFEFF:
+            depth = max(0, depth - 1)
+            pos += 4
+            continue
+        if magic != 0xFFFE:
+            raise ValueError(f"Unexpected save section magic 0x{magic:04X} at 0x{pos:X}")
+        tag = struct.unpack_from("<H", plain, pos + 2)[0]
+        if tag == 0xFFFF:
+            depth = max(0, depth - 1)
+            pos += 4
+            continue
+        w1 = struct.unpack_from("<I", plain, pos + 4)[0]
+        sid = w1 & 0xFF
+        size = w1 >> 8
+        is_container = pos + 10 <= len(plain) and struct.unpack_from("<H", plain, pos + 8)[0] == 0xFFFE
+        sections.append(
+            {
+                "depth": depth,
+                "offset": pos,
+                "id": sid,
+                "tag": tag,
+                "size": size,
+                "is_container": is_container,
+            }
+        )
+        if is_container:
+            depth += 1
+            pos += 8
+        else:
+            pos = pos + 8 + size + 4
+    return sections
+
+
 def crc32_ieee(data: bytes) -> int:
     """CRC-32 IEEE (`0xEDB88320`, vérifié dans `.code` YKW3)."""
     return zlib.crc32(data) & 0xFFFFFFFF

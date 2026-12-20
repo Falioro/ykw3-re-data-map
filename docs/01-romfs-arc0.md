@@ -41,7 +41,9 @@ Intégrité : `1` dossier sentinelle (`0xFFFFFFFF`), `8 032` dossiers + `53 128`
 
 Intégrité : `1` dossier sentinelle, `4 828` dossiers + `9 010` fichiers vérifiés à **100 % CRC-32 IEEE**, `0` doublon.
 
-## 3. Chargeur `.code` & points ouverts
+## 3. Chargeur `.code` & recherche de dossiers
 
-- Chargeur `ARC0` localisé à **`0x00125DF0..0x001260BC`** (lit l'en-tête de `0x48` o, vérifie le magic `ARC0` via `0x00905F3C → 0x00814990`, et initialise deux champs `uint16` consécutifs à `+0x18` / `+0x1A` par `strh`).
-- `[à confirmer]` Signification exacte des 16 bits hauts de `ARC0+0x18` (`0x1F601F61` dans `yw_a.fa` où `0x1F60 = 8 032 = len(dir_hashes)//4` et `0x1F61 = 8 033 = dir_count` ; `0x12DC12DD` dans `yw_lg_en.fa`).
+- Chargeur `ARC0` localisé à **`0x00125D3C..0x001260BC`** (lit l'en-tête de `0x48` o, vérifie le magic `ARC0` via `0x00905F3C → 0x00814990`, et initialise deux champs `uint16` consécutifs à `+0x18` / `+0x1A` par `strh` à `0x00125EE8..0x00125EEC` avant recopie de l'en-tête).
+- **Preuve complète de `ARC0+0x18` (`uint16 dir_count`) et `ARC0+0x1A` (`uint16 dir_hash_count`)** :
+  - Dans la recherche binaire `ARC0::FindFile` (**`0x001F4880..0x001F4A40`**, comparateur `@0x0083C0B8`), le jeu charge exclusivement les 16 bits bas `ldrh r4, [r0, #0x18]` (`0x001F48A0` et `0x001F49C4`) comme nombre d'entrées de `dirs` (`20` o par entrée, incluant la sentinelle `0xFFFFFFFF` testée à `0x001F49BC : mvn r1, #0`).
+  - Les 16 bits hauts (`ARC0+0x1A`) encodent `dir_hash_count = len(dir_hashes) // 4 = dir_count - 1` (excluant la sentinelle) : vérifié sur `yw_a.fa` (`0x1F60 = 8 032` vs `0x1F61 = 8 033`) et `yw_lg_en.fa` (`0x12DC = 4 828` vs `0x12DD = 4 829`).

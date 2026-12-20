@@ -25,6 +25,13 @@ Dans **`item_config_0.03.46.cfg.bin`** (`208 048` o, `5 031` nœuds) :
 - **`yokai_circle_config_0.01s.cfg.bin`** (`4 144` o, `221` nœuds) : `YOKAI_CIRCLE_INFO` (`30 × 40 = 1 200`, 30 cercles) et `YOKAI_CIRCLE_INFO_DATA` (`129 × 16 = 2 064`, membres).
 - Référence `.data` : `0x0090C5E4` → `0x008E9FA8`.
 
-## 4. Points ouverts
+## 4. Courbes d'EXP (`1..99`), Multiplicateurs d'Âmes & Stats/IV dans `.code`
 
-- `[à confirmer]` Coefficients exacts de croissance des courbes d'EXP (`1..99`) et distribution des IV cachés dans `.code`.
+- **Table des 7 courbes d'EXP** (`.ro` **`0x008A7868..0x008A7880`**, `7 × float32`, référencée à **`0x003EFDF0`** et **`0x003EFEC0`**) :
+  - `k = [1.00, 0.80, 0.87, 0.94, 1.06, 1.13, 1.20]` (`0x3F800000 .. 0x3F99999A`).
+  - Fonction **`0x003EFDF4..0x003EFEBC`** : borne `cmp r5, #0x63` (`99` @ `0x003EFE10`), indice `type = [chara_param + 0x44] >> 12` (`0x003EFE64..0x003EFE6C`), appelle `0x001FEA60(L, 3)` ($L^3$) et calcule `uint32(k[type] * L^3 - k[type] * (L - 1)^3)`.
+- **Multiplicateurs de rang des Gemmes d'Âme** (`.ro` **`0x008A7910..0x008A7924`**, `6 × float32`, référencée à **`0x003EF110`**) :
+  - Rangs `E..S` = **`[1.00, 1.08, 1.16, 1.24, 1.32, 1.40]`**.
+- **Formule exacte des 5 stats (`PV, FOR, ESP, DÉF, VIT`) & IV cachés** (**`0x003F08DC..0x003F0A00`**, second interpolateur **`0x007C6ECC..0x007C6F90`**) :
+  - Boucle `r5 = 0..4` (`cmp r5, #5`, `strh r0, [r4], #2`), lit `1/98.0f` (`0x3C272F05` @ `0x003F0A00` et `0x007C6F78`) et borne chaque stat dans `[1, 999]` (`0x3E7` @ `0x003F09FC`) :
+    `Stat_i = clamp(floor(Base1_i + (Base99_i - Base1_i + iv1_i) * ((Lv - 1) / 98.0) + iv2_i + flat_i), 1, 999)`.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import struct
 import unittest
 from pathlib import Path
 
@@ -60,6 +61,31 @@ class TestRngSaveCapsule(unittest.TestCase):
         dec = yw_save.decrypt_head_yw(buf)
         self.assertEqual(dec[:2], b"\xfe\xff")
         self.assertEqual(dec[-4:-2], b"\xff\xfe")
+
+    def test_aes128_ccm_roundtrip_and_section_parser(self) -> None:
+        key = bytes(range(16))
+        nonce = bytes(range(12))
+        # Minimal synthetic 0xFFFE container with 1 leaf section
+        leaf = struct.pack("<HHI", 0xFFFE, 0x0C9C, (4 << 8) | 0x01) + b"\x01\x02\x03\x04" + b"\xfe\xff\xff\xff"
+        root = struct.pack("<HHI", 0xFFFE, 0x0000, (len(leaf) << 8) | 0xF1) + leaf + b"\xfe\xff\xff\xff"
+        inner_enc = yw_save.encrypt_head_yw(root, 0x12345678)
+        mac, ct = yw_save.aes128_ccm_encrypt(key, nonce, inner_enc)
+        pt = yw_save.aes128_ccm_decrypt(key, nonce, mac, ct)
+        self.assertEqual(pt, inner_enc)
+        plain = yw_save.decrypt_head_yw(pt)
+        secs = yw_save.parse_save_sections(plain)
+        self.assertEqual([(s["id"], s["size"], s["is_container"]) for s in secs], [(0xF1, len(leaf), True), (0x01, 4, False)])
+
+    @unittest.skipUnless(
+        os.environ.get("YKW3_HEAD_YW") and os.environ.get("YKW3_GAME_YW"),
+        "Set YKW3_HEAD_YW and YKW3_GAME_YW to verify real game1.yw decryption",
+    )
+    def test_real_game_yw_decrypt(self) -> None:
+        head_plain = yw_save.decrypt_head_yw(Path(os.environ["YKW3_HEAD_YW"]).read_bytes())
+        game_plain = yw_save.decrypt_game_yw(Path(os.environ["YKW3_GAME_YW"]).read_bytes(), head_plain)
+        secs = yw_save.parse_save_sections(game_plain)
+        self.assertEqual(len(secs), 46)
+        self.assertEqual(secs[0]["id"], 0xF1)
 
     def test_capsule_weighted_roll(self) -> None:
         rows = [(101, 20), (102, 30), (103, 50)]

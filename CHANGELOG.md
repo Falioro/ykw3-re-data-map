@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.0 — 2026-12-20 (22/22 pages ✅ — zéro `[à confirmer]` restant)
+- `docs/01-romfs-arc0.md` (**✅**) : `ARC0::FindFile` (`0x001F4880..0x001F4A40`) prouve `ARC0+0x18` (`uint16 dir_count`) et `ARC0+0x1A` (`uint16 dir_hash_count = dir_count - 1`).
+- `docs/04-ram-et-save.md` & `tools/yw_save.py` (**✅**) : **déchiffrement bit-à-bit complet de `game1.yw` (`113 856` o)** en stdlib pure — dérivation de clé AES-128 depuis `head.yw` (`0x007615E0..0x00761660`), AES-128-CCM (`0x00352FE8`/`0x00353098`, `MAC_OK=True`), `YWCipher`, et parseur de l'arbre complet des **`46` sections `0xFFFE`** (`0x00000..0x1BC98`).
+- `docs/06-combat-grille-3x3.md` (**✅**) : masque 9 bits `SKILL_TARGET_RANGE_INFO`, jauge Blaster (`0x0067E088`, `+40`, cap `1 000`), cooldowns de déplacement (`0x00697C74..0x00697E88` : `8.0/12.0/18.0/35.0/45.0`) et bits d'état de case/combattant.
+- `docs/07-combat-formules-et-ia.md` (**✅**) : jauge d'Âmultime (`0x006A2E00`, cap `100`, gains `[10..15]`/`[15..20]` @ `0x0068F220`), probabilités Lueurs (`BTL_SPIRIT_APPEAR_LV_INFO` & `TIME_INFO`), pondérations des `12` attitudes (`BTL_AI_GAMBIT_INFO`, `101` règles).
+- `docs/08-rng.md` (**✅**) : correspondance exacte PRNG Crank-a-kai (`0x00518700..0x00518774`, état `Xorshift128` 4×u32 par pièce via `0x007B28E4`) et réinitialisation quotidienne (`game1.yw` section `0x02`, `GetGashaRestCount`, `GetOneDayBitFlag`).
+- `docs/09-stats-exp-et-ames.md` (**✅**) : 7 courbes EXP (`.ro 0x008A7868`, calcul `k[type]*(L^3-(L-1)^3)` @ `0x003EFDF4`), 6 multiplicateurs Gemmes d'Âme (`.ro 0x008A7910`), formule exacte 5 stats + IV (`0x003F08DC..0x003F0A00`, `1/98.0f`, clamp `1..999`).
+- `docs/10-recrutement-et-originyan.md` (**✅**) : 38 champs complets `CHARA_FRIEND_RATE_INFO` (`D = 8..1024`, nourriture, Popularité, Blaster, Parfums) + `BTL_FRIEND_BONUS_INFO` (`16` lignes).
+- `docs/12-busters-t-donjons.md` (**✅**) : graine PRNG d'étage (`0x004701D0..0x00470204` : `0x00123240 → 0x00779D48 → 0x00779E4C → 0x00779E00`) et commandes natives équipe T (`0x008E5A70..0x008E64A0`).
+- `docs/14-protagonistes-horloge-meteo.md` (**✅**) : convergence inventaires `0x03`/`0x18` au chapitre 6 (`c06_trigger_0.01.xq`, `GetPlayerVarID`) et commandes natives horloge/quotidien/Terreur/Zombie/Auberge (`0x008E5E00..0x008E64C8`).
+- `docs/16-mini-jeux-et-codes.md` (**✅**) : `DinnerGameMenu_00338.xq` (`0x008EB630`), distributions `QR1_INFO`/`QR2_INFO`/`PASSWORD_INFO`, contrôle régional SKU et `Final Check`.
+- `tests/test_rng_capsule.py` : roundtrip AES-128-CCM + parseur `0xFFFE` + test réel optionnel `YKW3_GAME_YW` ; `YKW3_RELEASE_CHECK=1` passe avec **0 balise `[à confirmer]`**.
+
 ## 0.8.0 — 2026-12-20 (Comparaison EN vs FR & déchiffrement `head.yw`)
 - `docs/21-differences-en-fr.md` (**✅**) : comparaison complète `CTR-P-ALZP` (`00040000001D6800`) vs `CTR-P-ALZF` (`00040000001D6900`) — `yw_a.fa` identique bit-à-bit (`SHA-256 24CF242E...`), `93` octets de diff dans `.code`, `3 032` assets localisés EN ↔ FR.
 - `tools/yw_save.py` & `docs/04-ram-et-save.md` : **`YWCipher` déchiffre `head.yw` bit-à-bit** (`420` o → `412` o, `0xFFFE`, noms UTF-8 des 2 protagonistes à `0x20` et `0x38`, `80,1 %` de zéros) ; structure `sys1.yw` (`188` o) et en-tête nonce AES-128-CCM de `game1.yw` (`113 856` o) relevés.

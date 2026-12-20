@@ -108,8 +108,56 @@ save_and_crypto:
     addr: 0x0031DDA4
     proof: "Wrapper Symetrique AES-128 utilisant vtable 0x008D723C"
   arc0_loader:
-    addr: 0x00125DF0
-    proof: "Rizin pd @ 0x00125DF0..0x001260BC : lit en-tete 0x48 o, verifie magic ARC0 via 0x00905F3C -> 0x00814990"
+    addr: 0x00125D3C
+    proof: "Rizin pd @ 0x00125D3C..0x001260BC : lit en-tete 0x48 o, verifie magic ARC0 via 0x00905F3C -> 0x00814990, strh +0x18/+0x1A"
+  arc0_find_file:
+    addr: 0x001F4880
+    proof: "Rizin pd @ 0x001F4880..0x001F4A40 : recherche binaire dirs (ldrh r4,[r0,#0x18] @ 0x1F48A0 & 0x1F49C4, pas 20 o, comparateur 0x0083C0B8)"
+  aes128_ccm_decrypt:
+    addr: 0x00352FE8
+    proof: "Rizin pd @ 0x00352FE8..0x0035308C : AES-128-CCM decrypt (nonce 12 o, MAC 16 o, L=3, AAD=0), callers 0x74AEE0 & 0x761674"
+  aes128_ccm_encrypt:
+    addr: 0x00353098
+    proof: "Rizin pd @ 0x00353098..0x00353174 : AES-128-CCM encrypt (GenerateRandomBytes 12 o + MAC 16 o), callers 0x599CD0 & 0x761C10"
+  game_yw_key_derive_and_decrypt:
+    addr: 0x007615E0
+    proof: "Rizin pd @ 0x007615E0..0x007616D4 : derive cle AES-128 depuis head.yw (0x3B3A94 ^ 0x3B39CC, warmup 0x3B3B60) via 0x00779D48/779E4C/779E00, puis CCM 0x00352FE8 + YWCipher 0x00213E5C"
+  xs128_save_seed:
+    addr: 0x00779D48
+    proof: "Rizin pd @ 0x00779D48..0x00779DA4 : Xorshift128 range(3) (state[3]=0x03DF95B3, mult 0x6C078965), 139 callers"
+  xs128_save_mod:
+    addr: 0x00779E00
+    proof: "Rizin pd @ 0x00779E00 : Xorshift128 next_u32 % r1, 73 callers (cle game1.yw, Busters T, Crank-a-kai)"
+  xs128_save_step:
+    addr: 0x00779E4C
+    proof: "Xorshift128 step warmup, 79 callers"
+  crank_a_kai_rng_load:
+    addr: 0x00518700
+    proof: "Rizin pd @ 0x00518700..0x00518774 : charge etat Xorshift128 4x u32 par piece via 0x007B28E4 (proche capsule_text @ 0x5178B4)"
+  exp_curve_table_ro:
+    addr: 0x008A7868
+    proof: "Table 7 float32 [1.0, 0.8, 0.87, 0.94, 1.06, 1.13, 1.2] (.ro), refs 0x003EFDF0 & 0x003EFEC0"
+  exp_curve_calc:
+    addr: 0x003EFDF4
+    proof: "Rizin pd @ 0x003EFDF4..0x003EFEBC : cmp r5,#0x63 (99), k[type]*(L^3 - (L-1)^3) via 0x001FEA60"
+  soul_rank_mult_ro:
+    addr: 0x008A7910
+    proof: "Table 6 float32 [1.0, 1.08, 1.16, 1.24, 1.32, 1.4] (rangs E..S), ref 0x003EF110"
+  stat_calc_5stats:
+    addr: 0x003F08DC
+    proof: "Rizin pd @ 0x003F08DC..0x003F0A00 : boucle 5 stats (1/98.0f @ 0x003F0A00, clamp 1..999 @ 0x003F09FC)"
+  btl_soul_gauge_add:
+    addr: 0x006A2E00
+    proof: "Rizin pd @ 0x006A2E00..0x006A2E54 : jauge Amultime u16 [mgr+0x7710+slot*2] clamp 100 (0x053F48F2)"
+  btl_blaster_gauge_add:
+    addr: 0x0067E088
+    proof: "Rizin pd @ 0x0067E088..0x0067E0CC : jauge Blaster u16 [obj+0x11E] +40 (0x06D70A3E) clamp 1000"
+  btl_grid_move_cooldown:
+    addr: 0x00697C74
+    proof: "Rizin pd @ 0x00697C74..0x00697E88 : paliers cooldown grille 3x3 (8.0/12.0/18.0/35.0/45.0, cap 7.0-1)"
+  hs_floor_rng_seed:
+    addr: 0x004701D0
+    proof: "Rizin pd @ 0x004701D0..0x00470204 : seed PRNG etage Busters T depuis xs128_global 0x00123240 -> 0x00779D48 -> 0x00779E4C"
   hardcoded_lang_yw_lg_en:
     addr: 0x00105530
     proof: "Chaine codee en dur 'yw_lg_en' (aucune reference yw_lg_fr/de/es/it dans .code)"

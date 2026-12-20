@@ -1,7 +1,7 @@
 # ykw3-re-data-map
 
 [![Tests](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml/badge.svg)](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml)
-[![Release v0.8.0](https://img.shields.io/badge/release-v0.8.0-blue.svg)](CHANGELOG.md)
+[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
 
@@ -36,22 +36,22 @@ this repository (see [LEGAL.md](LEGAL.md)).
 | # | Page | System | Status |
 |---|---|---|---|
 | 00 | [Container](docs/00-conteneur.md) | NCSD / NCCH / ExHeader / ExeFS / `.code` LZSS (`0x828000` B, EN-only `yw_lg_en`, SMDH EU+AU `0x0C`) | ✅ |
-| 01 | [RomFS & ARC0](docs/01-romfs-arc0.md) | IVFC L3, `yw_a.fa` (`53,128` files), `yw_lg_en.fa` (`9,010` files), L5CC, 100% CRC32 | 🟡 |
+| 01 | [RomFS & ARC0](docs/01-romfs-arc0.md) | IVFC L3, `yw_a.fa` (`53,128` files), `yw_lg_en.fa` (`9,010` files), L5CC, 100% CRC32, `ARC0::FindFile` (`0x001F4880`) | ✅ |
 | 02 | [CfgBin](docs/02-cfgbin.md) | `.cfg.bin` T2b-32 format (`buf[-0x0A]` CP932/UTF-8 flag, `14,827` files scanned, `0` errors) | ✅ |
 | 03 | [Tables](docs/03-tables.md) | `98` validated `.cfg.bin` tables in `data/tables.json` (`count × stride == section_size`) | ✅ |
-| 04 | [RAM & Save](docs/04-ram-et-save.md) | `head.yw` (`420` B, **`YWCipher` decrypted bit-for-bit**), `sys1.yw` (`188` B, `0xFFFE`), `game1.yw` (`113,856` B, AES-128-CCM nonce), AES-128 vtable `0x008D723C` | 🟡 |
+| 04 | [RAM & Save](docs/04-ram-et-save.md) | `head.yw` (`420` B, **`YWCipher`**), `sys1.yw` (`188` B), **`game1.yw` (`113,856` B, AES-128-CCM `0x00352FE8` + `46` `0xFFFE` sections decrypted bit-for-bit)** | ✅ |
 | 05 | [`XQ32` & `XPCK`](docs/05-xq-et-conteneurs.md) | `XQ32` (`4,679` `.xq`: `func=24`, `jump=12`, `instr=12`, `arg=8`) & `XPCK` (`1,670` `.pck`, `17,295` `.xc`) | ✅ |
-| 06 | [3×3 Battle Grid](docs/06-combat-grille-3x3.md) | 3×3 grid, `SKILL_TARGET_RANGE_INFO` (`74×24`), traps `BTL_FIELD_EFF_INFO` (`48×92`), `BATTLE_COMMAND` (`669 == 669`), Dream Blaster `.xq` | 🟡 |
-| 07 | [Battle Formulas & AI](docs/07-combat-formules-et-ia.md) | `110/227` `battle_variable_config` hashes in `.text` (`0x0066F6C4`, `0x00675490`, `0x0068FC40`, `0x006906B0`, `0x00691CE0`, `0x006ADDF0`), AI (`107`), official rules (`134`) | 🟡 |
-| 08 | [RNG (PRNG)](docs/08-rng.md) | LCG (`0x0017DEE0` / `0x00912D74`), global Xorshift128 (`0x00123240` / `0x00930CF4`), instance Xorshift128 (`0x00758D28`/`0x00758D7C`), MT19937 (`0x002B1AA0`) | 🟡 |
-| 09 | [Stats, EXP & Soul Gems](docs/09-stats-exp-et-ames.md) | `CHARA_BASE` (`951`), `CHARA_PARAM` (`1,156`), evolutions (`39`), fusions (`111`), Soul Gems (`707`), Yo-kai Circles (`30`) | 🟡 |
-| 10 | [Befriending & Originyan](docs/10-recrutement-et-originyan.md) | `CHARA_FRIEND_RATE_INFO` (`10`), Blaster, consumables/perfumes (`365`), Build-a-Nyan (`avatar_*`), Auras (`97`), Dream Medals (`187`) | 🟡 |
+| 06 | [3×3 Battle Grid](docs/06-combat-grille-3x3.md) | 3×3 grid 9-bit masks (`74×24`), traps (`48×92`), move cooldowns (`0x00697C74`: `8..45`), Blaster gauge (`0x0067E088`, cap `1,000`) | ✅ |
+| 07 | [Battle Formulas & AI](docs/07-combat-formules-et-ia.md) | `110/227` `battle_variable_config` in `.text`, Soultimate gauge (`0x006A2E00`, cap `100`), Wisps (`LV`/`TIME`), `12` Attitudes (`101` gambits) | ✅ |
+| 08 | [RNG (PRNG)](docs/08-rng.md) | LCG (`0x0017DEE0`), global/inst Xorshift128 (`0x00123240`/`0x00779D48`), MT19937 (`0x002B1AA0`), Crank-a-kai per-coin state (`0x00518700`) | ✅ |
+| 09 | [Stats, EXP & Soul Gems](docs/09-stats-exp-et-ames.md) | 7 EXP curves (`.ro 0x008A7868`, `0x003EFDF4`), 5-stat+IV formula (`0x003F08DC`, `1/98.0f`, `1..999`), Soul rank mults (`0x008A7910`), Circles (`30`) | ✅ |
+| 10 | [Befriending & Originyan](docs/10-recrutement-et-originyan.md) | `CHARA_FRIEND_RATE_INFO` (`10×38`, `D=8..1024`), `BTL_FRIEND_BONUS_INFO` (`16`), Blaster, Build-a-Nyan (`avatar_*`), Auras (`97`), Dream Medals (`187`) | ✅ |
 | 11 | [Crank-a-kai & Legendaries](docs/11-bingo-kai-et-legendaires.md) | `legend_config` (`8`), `5` machines (`72` Springdale + `72` BBQ + `3` special), `field[4..7]` → `270` prize pools | ✅ |
-| 12 | [Busters T Dungeons](docs/12-busters-t-donjons.md) | `97` missions, `14` ruins, `48` dungeons, `504` items, `107` traps, `223/255` `hackslash_variable_config` hashes in `.text` (`0x00446000..0x004FD7FF`) | 🟡 |
+| 12 | [Busters T Dungeons](docs/12-busters-t-donjons.md) | `97` missions, `14` ruins, `48` dungeons, `223/255` `hackslash_variable_config` in `.text`, floor PRNG seed (`0x004701D0`) & T-team cmds | ✅ |
 | 13 | [Busters T Progression](docs/13-busters-t-progression.md) | `45` BT weapons/shields (`ITEM_HACKSLASH_EQUIPMENT`), `59` BT items, Clu-T-facts (`thunt_menu`), `820` cmds, `1,403` technics, `348` abilities | ✅ |
-| 14 | [Watchers, Weather & Nights](docs/14-protagonistes-horloge-meteo.md) | Nate/Hailey (`phs/*`), `weather_schedule` (`72`), `weather_forecast` (`91`), Terror Time (`262` files), Zombie Night (`468` files) | 🟡 |
+| 14 | [Watchers, Weather & Nights](docs/14-protagonistes-horloge-meteo.md) | Nate/Hailey (`phs/*`, ch.6 `0x03`/`0x18` merge), weather (`72`/`91`), Terror Time (`262`), Zombie Night (`468`), daily/clock/Manor native cmds | ✅ |
 | 15 | [Quests, World & Spots](docs/15-quetes-monde-et-spots.md) | `141` quests, `25` mysteries, `58` wanted, `795` maps, `207` habitats, `349` encounter tables, `242` bugs/fish (`121×2`), `75` trophies | ✅ |
-| 16 | [Minigames & Codes](docs/16-mini-jeux-et-codes.md) | Cleaner, Hazy Lane (`97`), Music games (`34`), Lottery (`132`), Scratch (`270`), Robot Battle, Pierrot, QR (`2,228 + 256`), Passwords (`59`) | 🟡 |
+| 16 | [Minigames & Codes](docs/16-mini-jeux-et-codes.md) | Cleaner, Hazy Lane (`97`), Music (`34`), Dinner (`DinnerGameMenu_00338.xq`), Lottery, Scratch, QR (`2,228 + 256`), Passwords (`59`), Final Check | ✅ |
 | 17 | [RE Methodology](docs/17-methodologie-re.md) | End-to-end workflow: `lzss`/`arc0`/`cfgbin`/`xq`, Rizin `0.9.1`, `.text` CRC-32 correlation, Azahar GDB (`-g 24689`) | ✅ |
 | 18 | [Yo-kai & Boss Catalog](docs/18-catalogue-yokai-et-boss.md) | Verified counts & schemas: `CHARA_BASE` (`951`), `CHARA_PARAM` (`1,156`), `BOSS_PARTS` (`311`), Medallium (`698`), `SKILL_CONFIG` (`2,497`) | ✅ |
 | 19 | [Items & Soul Gems Catalog](docs/19-catalogue-objets-et-ames.md) | Verified exact breakdown of all `1,872` items (`== item_text_en NOUN_INFO`): Souls, Consume, Creatures, Equipment, Busters T gear | ✅ |
@@ -73,7 +73,7 @@ this repository (see [LEGAL.md](LEGAL.md)).
 | `tools/xq.py` | Inspect and decompress `XQ32` scripts (`.xq`) and `XPCK` archives (`.pck`, `.xc`) |
 | `tools/validate.py` | Read-only validator checking extracted `.cfg.bin` tables against [`data/tables.json`](data/tables.json) |
 | `tools/rng.py` | Bit-exact `Lcg` (`0x0017DEE0`), `Xorshift128` (`0x00123240`/`0x00758D7C`), and `Mt19937` (`0x002B1AA0`) |
-| `tools/yw_save.py` | Bit-exact **`YWCipher`** (`head.yw` verified decrypt/encrypt), pure-stdlib AES-128 (FIPS 197), and CRC-32 IEEE |
+| `tools/yw_save.py` | Bit-exact **`YWCipher`** (`head.yw`), pure-stdlib **AES-128-CCM** (`game1.yw` key derivation + decrypt + `0xFFFE` section parser), and CRC-32 IEEE |
 | `tools/capsule.py` | Inspect Crank-a-kai machines, prize tables, rank rates, and deterministic weighted draws |
 | `tools/battle_calc.py` | 3×3 battle damage/accuracy modifier helpers and `BTL_TURN_WAIT_TIME_INFO` / `BTL_FIELD_EFF_INFO` / `VALUE_INFO` parsers |
 | `tools/yokai.py` | Summarize Yo-kai base/param, evolutions, friend rates, legendaries, circles, and auras |
