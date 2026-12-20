@@ -1,49 +1,120 @@
 # ykw3-re-data-map
 
-Technical reverse-engineering data map for **Yo-kai Watch 3** (Nintendo 3DS, Europe — `CTR-P-ALZP`, Title ID `00040000001D6800`).
+[![Tests](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml/badge.svg)](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml)
+[![Release v0.6.0](https://img.shields.io/badge/release-v0.6.0-blue.svg)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
 
-> Français : [README.fr.md](README.fr.md) · Legal notice: [LEGAL.md](LEGAL.md) · Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
+[Français](README.fr.md) | [English](README.md) | [Changelog](CHANGELOG.md) | [Contributing](CONTRIBUTING.md) | [License](LICENSE)
 
-## Scope & Guarantees
+Technical reverse-engineering data map of **Yo-kai Watch 3** (Nintendo 3DS,
+Europe): NCSD/NCCH/ExeFS/RomFS containers, `ARC0` archives, `.cfg.bin` T2b
+tables, `XQ32`/`XPCK` files, PRNGs, AES-128 save crypto, 3×3 battle engine,
+Busters T, world/minigame tables, and verified `.code` addresses — accompanied
+by standalone Python tools (standard library only) so every claim can be
+independently re-verified.
 
-- **Zero copyrighted assets**: no ROM, `.code`, `.fa`, `.cfg.bin`, `.xq`, save file, or key is ever stored in this repository ([LEGAL.md](LEGAL.md)).
-- **Proof-first**: every technical claim cites its exact file offset or `.code`/RAM address (`0x00100000..0x0097A00C`) verified on `CTR-P-ALZP`. Unverified items requiring dynamic traces or external dumps carry `[à confirmer]`.
-- **98 verified `.cfg.bin` tables** in [`data/tables.json`](data/tables.json) — every uniform-stride tag satisfies `count × stride == section_size`.
-- **Pure Python 3.10+ stdlib**: all tools in `tools/` and tests in `tests/` require zero external packages.
+**Evidence discipline:** every claim cites its exact **file offset** or
+**`.code`/RAM address**. Anything unproven is marked `[à confirmer]`. No ROMs,
+`.code` binaries, extracted game assets, saves, or encryption keys are stored in
+this repository (see [LEGAL.md](LEGAL.md)).
 
-## Documentation Map (Phases 1–6)
+## Measured Target
 
-| Phase | System | Document |
-|---|---|---|
-| 1 | `.3ds`, NCSD, NCCH, ExHeader, ExeFS, `.code` LZSS ARM32 | [docs/00-conteneur.md](docs/00-conteneur.md) |
-| 1 | RomFS (IVFC L3), `yw_a.fa` / `yw_lg_en.fa`, `ARC0`/`L5CC` | [docs/01-romfs-arc0.md](docs/01-romfs-arc0.md) |
-| 1 | `.cfg.bin` (`T2b-32`, `buf[-0x0A]` encoding flag) | [docs/02-cfgbin.md](docs/02-cfgbin.md) |
-| 1–6 | Verified tables index (98 tables in `data/tables.json`) | [docs/03-tables.md](docs/03-tables.md) |
-| 1 / 5 | RAM, save files (`head.yw`, `game%d.yw`), AES-128 | [docs/04-ram-et-save.md](docs/04-ram-et-save.md) |
-| 1 | `XQ32` scripts & `XPCK` archives (`.pck`, `.xc`) | [docs/05-xq-et-conteneurs.md](docs/05-xq-et-conteneurs.md) |
-| 2 | 3×3 battle grid, traps, target ranges & Dream Blaster | [docs/06-combat-grille-3x3.md](docs/06-combat-grille-3x3.md) |
-| 2 | Battle formulas, AI, attitudes & official battles | [docs/07-combat-formules-et-ia.md](docs/07-combat-formules-et-ia.md) |
-| 1 / 3 | PRNGs (`LCG`, `Xorshift128`, `MT19937`) & Crank-a-kai | [docs/08-rng.md](docs/08-rng.md) |
-| 3 | Stats, EXP, Soul Gems & Yo-kai Circles | [docs/09-stats-exp-et-ames.md](docs/09-stats-exp-et-ames.md) |
-| 3 | Befriending, Blaster, Perfumes, Build-a-Nyan, Auras & Dream Medals | [docs/10-recrutement-et-originyan.md](docs/10-recrutement-et-originyan.md) |
-| 3 | Crank-a-kai (BBQ & Springdale) & Legendaries | [docs/11-bingo-kai-et-legendaires.md](docs/11-bingo-kai-et-legendaires.md) |
-| 4 | Busters T dungeons, traps & 97 missions | [docs/12-busters-t-donjons.md](docs/12-busters-t-donjons.md) |
-| 4 | Busters T Clu-T-facts, weapons/shields & skills | [docs/13-busters-t-progression.md](docs/13-busters-t-progression.md) |
-| 5 | Dual protagonists (Nate/Hailey), weather, Terror Time & Zombie Night | [docs/14-protagonistes-horloge-meteo.md](docs/14-protagonistes-horloge-meteo.md) |
-| 5 | Quests (141), encounters, bugs/fish (121×2) & Yo-kai Spots | [docs/15-quetes-monde-et-spots.md](docs/15-quetes-monde-et-spots.md) |
-| 5 | Minigames, Yo-kai Cleaner, Hazy Lane, Lottery, QR & Passwords | [docs/16-mini-jeux-et-codes.md](docs/16-mini-jeux-et-codes.md) |
-| 6 | Reverse-engineering methodology & Azahar GDB client | [docs/17-methodologie-re.md](docs/17-methodologie-re.md) |
-| 6 | Verified catalog counts: Yo-kai, Bosses, Medallium & Abilities | [docs/18-catalogue-yokai-et-boss.md](docs/18-catalogue-yokai-et-boss.md) |
-| 6 | Verified catalog counts: Items (1,872), Soul Gems & Busters T Gear | [docs/19-catalogue-objets-et-ames.md](docs/19-catalogue-objets-et-ames.md) |
-| 6 | Verified catalog counts: Shops (84), Fusions & Rewards | [docs/20-catalogue-boutiques-fusions.md](docs/20-catalogue-boutiques-fusions.md) |
-| All | Refuted hypotheses & tool limits | [docs/99-impasses.md](docs/99-impasses.md) |
+| Field | Value |
+|---|---|
+| Game | Yo-kai Watch 3 (Level-5) — **Europe** (`CTR-P-ALZP`, archive name `En,Fr,De,Es,It`) |
+| Media | `.3ds` (CCI/NCSD), `4 GiB` (`4,294,967,296` B, used `0xD6B64000`), **decrypted** |
+| Product Code | `CTR-P-ALZP` |
+| Title ID | `00040000001D6800` |
+| Decompressed `.code` | `0x828000` bytes (`8,552,448` B), ARM32 base `0x00100000` |
 
-## Quick Verification
+## Systems Map
+
+*(Detailed technical notes in `docs/` are written in French with exact hex offsets, `.code` addresses, and Rizin/Python proofs.)*
+
+| # | Page | System | Status |
+|---|---|---|---|
+| 00 | [Container](docs/00-conteneur.md) | NCSD / NCCH / ExHeader / ExeFS / `.code` LZSS (`0x828000` B, SHA-256 verified vs `ctrtool`) | 🟡 |
+| 01 | [RomFS & ARC0](docs/01-romfs-arc0.md) | IVFC L3, `yw_a.fa` (`53,128` files), `yw_lg_en.fa` (`9,010` files), L5CC, 100% CRC32 | 🟡 |
+| 02 | [CfgBin](docs/02-cfgbin.md) | `.cfg.bin` T2b-32 format (`buf[-0x0A]` CP932/UTF-8 flag, `14,827` files scanned, `0` errors) | ✅ |
+| 03 | [Tables](docs/03-tables.md) | `98` validated `.cfg.bin` tables in `data/tables.json` (`count × stride == section_size`) | ✅ |
+| 04 | [RAM & Save](docs/04-ram-et-save.md) | `head.yw` (`0x0052166C`), `%s_game%d.yw` (`0x0059A978`), singleton `0x009061C4`, AES-128 (`0x0084E888`/`0x0084E8FC`), CRC-32 | 🟡 |
+| 05 | [`XQ32` & `XPCK`](docs/05-xq-et-conteneurs.md) | `XQ32` (`4,679` `.xq`: `func=24`, `jump=12`, `instr=12`, `arg=8`) & `XPCK` (`1,670` `.pck`, `17,295` `.xc`) | ✅ |
+| 06 | [3×3 Battle Grid](docs/06-combat-grille-3x3.md) | 3×3 grid, `SKILL_TARGET_RANGE_INFO` (`74×24`), traps `BTL_FIELD_EFF_INFO` (`48×92`), `BATTLE_COMMAND` (`669 == 669`), Dream Blaster `.xq` | 🟡 |
+| 07 | [Battle Formulas & AI](docs/07-combat-formules-et-ia.md) | `110/227` `battle_variable_config` hashes in `.text` (`0x0066F6C4`, `0x00675490`, `0x0068FC40`, `0x006906B0`, `0x00691CE0`, `0x006ADDF0`), AI (`107`), official rules (`134`) | 🟡 |
+| 08 | [RNG (PRNG)](docs/08-rng.md) | LCG (`0x0017DEE0` / `0x00912D74`), global Xorshift128 (`0x00123240` / `0x00930CF4`), instance Xorshift128 (`0x00758D28`/`0x00758D7C`), MT19937 (`0x002B1AA0`) | 🟡 |
+| 09 | [Stats, EXP & Soul Gems](docs/09-stats-exp-et-ames.md) | `CHARA_BASE` (`951`), `CHARA_PARAM` (`1,156`), evolutions (`39`), fusions (`111`), Soul Gems (`707`), Yo-kai Circles (`30`) | 🟡 |
+| 10 | [Befriending & Originyan](docs/10-recrutement-et-originyan.md) | `CHARA_FRIEND_RATE_INFO` (`10`), Blaster, consumables/perfumes (`365`), Build-a-Nyan (`avatar_*`), Auras (`97`), Dream Medals (`187`) | 🟡 |
+| 11 | [Crank-a-kai & Legendaries](docs/11-bingo-kai-et-legendaires.md) | `legend_config` (`8`), `capsule_machine_config` (`5` machines, `147` entries), `capsule_prize_config` (`270` tables, `2,271` rows, `449` prizes) | 🟡 |
+| 12 | [Busters T Dungeons](docs/12-busters-t-donjons.md) | `97` missions, `14` ruins, `48` dungeons, `504` items, `107` traps, `223/255` `hackslash_variable_config` hashes in `.text` (`0x00446000..0x004FD7FF`) | 🟡 |
+| 13 | [Busters T Progression](docs/13-busters-t-progression.md) | `45` BT weapons/shields (`ITEM_HACKSLASH_EQUIPMENT`), `59` BT items, Clu-T-facts (`thunt_menu`), `820` cmds, `1,403` technics, `348` abilities | ✅ |
+| 14 | [Watchers, Weather & Nights](docs/14-protagonistes-horloge-meteo.md) | Nate/Hailey (`phs/*`), `weather_schedule` (`72`), `weather_forecast` (`91`), Terror Time (`262` files), Zombie Night (`468` files) | 🟡 |
+| 15 | [Quests, World & Spots](docs/15-quetes-monde-et-spots.md) | `141` quests, `25` mysteries, `58` wanted, `795` maps, `207` habitats, `349` encounter tables, `242` bugs/fish (`121×2`), `75` trophies | ✅ |
+| 16 | [Minigames & Codes](docs/16-mini-jeux-et-codes.md) | Cleaner, Hazy Lane (`97`), Music games (`34`), Lottery (`132`), Scratch (`270`), Robot Battle, Pierrot, QR (`2,228 + 256`), Passwords (`59`) | 🟡 |
+| 17 | [RE Methodology](docs/17-methodologie-re.md) | End-to-end workflow: `lzss`/`arc0`/`cfgbin`/`xq`, Rizin `0.9.1`, `.text` CRC-32 correlation, Azahar GDB (`-g 24689`) | ✅ |
+| 18 | [Yo-kai & Boss Catalog](docs/18-catalogue-yokai-et-boss.md) | Verified counts & schemas: `CHARA_BASE` (`951`), `CHARA_PARAM` (`1,156`), `BOSS_PARTS` (`311`), Medallium (`698`), `SKILL_CONFIG` (`2,497`) | ✅ |
+| 19 | [Items & Soul Gems Catalog](docs/19-catalogue-objets-et-ames.md) | Verified exact breakdown of all `1,872` items (`== item_text_en NOUN_INFO`): Souls, Consume, Creatures, Equipment, Busters T gear | ✅ |
+| 20 | [Shops & Fusions Catalog](docs/20-catalogue-boutiques-fusions.md) | Verified counts: `84 == 84` shops, `another_shop` (`155`), `purchase_campaign` (`208`), `combine_config` (`111`), Friendbook (`75`) | 🟡 |
+| 99 | [Dead Ends](docs/99-impasses.md) | Refuted hypotheses (`yw3_a.fa` vs `yw_a.fa`, T2b `-0x0B` vs `-0x0A`, `XQ32` strides, Mt. Wildwood HTTP 403) | — |
+
+✅ proven · 🟡 partial (open `[à confirmer]` points) · ❌ unknown
+
+## Tools (`tools/` — Python stdlib only)
+
+| Script | Purpose |
+|---|---|
+| `tools/lzss.py` | Extract and decompress ExeFS `.code` from a decrypted `.3ds` ROM (0-byte diff vs `ctrtool`) |
+| `tools/romfs_extract.py` | Selective IVFC Level 3 RomFS extractor (`yw_a.fa`, `yw_lg_en.fa`) |
+| `tools/l5cc.py` | Decompress Level-5 L5CC streams (methods `0`..`4`) |
+| `tools/arc0_extract.py` | List, verify (100% CRC-32), and extract entries from `yw_a.fa` / `yw_lg_en.fa` |
+| `tools/cfgbin.py` | CfgBin T2b-32 parser & CLI inspector (YKW3 `buf[-0x0A]` CP932/UTF-8 fix, `count × stride`) |
+| `tools/xq.py` | Inspect and decompress `XQ32` scripts (`.xq`) and `XPCK` archives (`.pck`, `.xc`) |
+| `tools/validate.py` | Read-only validator checking extracted `.cfg.bin` tables against [`data/tables.json`](data/tables.json) |
+| `tools/rng.py` | Bit-exact `Lcg` (`0x0017DEE0`), `Xorshift128` (`0x00123240`/`0x00758D7C`), and `Mt19937` (`0x002B1AA0`) |
+| `tools/yw_save.py` | Pure-stdlib AES-128 (FIPS 197 key expansion / block / CTR), CRC-32 IEEE, and save header inspector |
+| `tools/capsule.py` | Inspect Crank-a-kai machines, prize tables, rank rates, and deterministic weighted draws |
+| `tools/battle_calc.py` | 3×3 battle damage/accuracy modifier helpers and `BTL_TURN_WAIT_TIME_INFO` / `BTL_FIELD_EFF_INFO` / `VALUE_INFO` parsers |
+| `tools/yokai.py` | Summarize Yo-kai base/param, evolutions, friend rates, legendaries, circles, and auras |
+| `tools/busters_t.py` | Summarize Busters T missions (`97`), ruins (`14`), dungeons (`48`), traps, bosses, gear, and variables |
+| `tools/world_events.py` | Summarize maps (`795`), quests (`141`), creatures (`242`), trophies (`75`), and weather schedules |
+| `tools/minigames.py` | Summarize Hazy Lane (`97`), music games (`34`), lottery, scratch-off, QR (`2,228 + 256`), and passwords (`59`) |
+| `tools/items_shops.py` | Summarize all `1,872` items, `111` fusions, `84` shops, and Medallium counts |
+| `tools/azahar_gdb.py` | Minimal pure-stdlib TCP GDB RSP client for live Azahar (`-g 24689`) RAM/PRNG reads |
+
+## Quick Start
 
 ```powershell
-# Standalone CI unit tests (no ROM required)
+# 1. Autonomous unit tests (no ROM required, CI-ready)
 python -W error::ResourceWarning -m unittest discover -s tests -v
 
-# Strict validation of all 98 tables against your own extracted dump
+# 2. Read-only strict validation of all 98 extracted tables
 python tools/validate.py --dir C:\path\to\ykw3\work\extracted --strict
+
+# 3. Full test suite with local artifacts (kept outside the Git repo)
+$env:YKW3_ROM_PATH = "C:\path\to\Yo-Kai Watch 3 (Europe) (En,Fr,De,Es,It).3ds"
+$env:YKW3_WORK_DIR = "C:\path\to\ykw3\work"
+$env:YKW3_DIR      = "C:\path\to\ykw3\work\extracted"
+python -W error::ResourceWarning -m unittest discover -s tests -v
 ```
+
+## FAQ
+
+- **Why is the main archive named `yw_a.fa` instead of `yw3_a.fa`?**
+  In Yo-kai Watch 3 EU (`CTR-P-ALZP`), the RomFS root contains `yw_a.fa` (`1,808,973,332` B) and `yw_lg_en.fa` (`189,018,504` B) — see [docs/01-romfs-arc0.md](docs/01-romfs-arc0.md) and [docs/99-impasses.md](docs/99-impasses.md).
+- **Why are some pages marked 🟡 instead of ✅?**
+  Pages containing any `[à confirmer]` note (for example, dynamic Azahar traces needed for exact save key derivation or full battle/befriend formula details) are marked 🟡 honestly until proved.
+- **Why are no ROMs, `.cfg.bin`, or extracted catalogs included?**
+  For legality and hygiene ([LEGAL.md](LEGAL.md)). Every test runs offline without copyrighted files, and `tests/test_repo_integrity.py` enforces zero forbidden binaries in Git.
+
+## Licence
+
+- `docs/` and `data/`: [CC BY-NC-SA 4.0](LICENSE-docs.md)
+- `tools/` and `tests/`: [MIT](LICENSE)
+
+## Disclaimer
+
+Independent research project, not affiliated with, associated with, authorised
+or endorsed by Nintendo, Level-5, or any of their subsidiaries. No game file is
+hosted or distributed here: only notes, structures, measurements, and scripts.
+See [LEGAL.md](LEGAL.md).
