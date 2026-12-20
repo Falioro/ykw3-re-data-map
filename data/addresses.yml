@@ -183,3 +183,56 @@ progression_yokai:
   tag_legend_data:
     addr: 0x0082322C
     proof: "Descripteur T2b 'LEGEND_DATA_CONFIG' dans .text"
+
+hackslash:
+  hs_res_def_ptr:
+    addr: 0x0090C608
+    proof: ".data -> 'data/res/hackslash/hackslash_def_0.01t.cfg.bin' (@0x008EA29C)"
+  hs_res_cmd_ptr:
+    addr: 0x0090C60C
+    proof: ".data -> 'data/res/hackslash/hackslash_cmd_5.00.09.cfg.bin' (@0x008E7E90)"
+  hs_res_var_ptr:
+    addr: 0x0090C614
+    proof: ".data -> 'data/res/hackslash/hackslash_variable_config.cfg.bin' (@0x008E90C4)"
+  hs_res_technic_ptr:
+    addr: 0x0090C61C
+    proof: ".data -> 'data/res/hackslash/hackslash_technic_0.01t.cfg.bin' (@0x008EA200)"
+  hs_res_boss_ptr:
+    addr: 0x0090C62C
+    proof: ".data -> 'data/res/hackslash/hackslash_boss_config_5.01.05.cfg.bin' (@0x008E7A80)"
+  hs_res_mission_ptr:
+    addr: 0x0090C638
+    proof: ".data -> 'data/res/hackslash/mission/mission_5.00.33.cfg.bin' (@0x008E781C)"
+  hs_res_encount_ptr:
+    addr: 0x0090C650
+    proof: ".data -> 'data/res/hackslash/hackslash_encount_0.02b.cfg.bin' (@0x008E8980)"
+  hs_res_thunt_ptr:
+    addr: 0x0090C288
+    proof: ".data -> 'data/res/treasure/thunt_menu_config_0.03.51.cfg.bin' (@0x008E7650)"
+  hs_res_placement_ptr:
+    addr: 0x0090C088
+    proof: ".data -> 'data/res/map/random/placementpattern_5.00.38.cfg.bin' (@0x008E7DF8)"
+  hs_res_floordata_ptr:
+    addr: 0x0090C08C
+    proof: ".data -> 'data/res/map/random/floordata_5.00.43.cfg.bin' (@0x008E78BC)"
+  hs_res_dungeon_ptr:
+    addr: 0x0090C090
+    proof: ".data -> 'data/res/map/random/dungeon_5.00.43.cfg.bin' (@0x008E78EC)"
+  hs_var_cluster_combat:
+    addr: 0x00446A34
+    proof: "Cluster 15 hashes CRC32 hackslash_variable_config (0x00446000..0x00446FFF)"
+  hs_var_cluster_ai:
+    addr: 0x0044F36C
+    proof: "Cluster 14 hashes CRC32 hackslash_variable_config (0x0044F000..0x0044FFFF)"
+  hs_var_cluster_stats:
+    addr: 0x0045C0E8
+    proof: "Cluster 11 hashes CRC32 hackslash_variable_config (0x0045C000..0x0045CFFF)"
+  hs_var_cluster_drop:
+    addr: 0x004883A8
+    proof: "Cluster 12 hashes CRC32 hackslash_variable_config (0x00488000..0x00488FFF)"
+  tag_mission_config:
+    addr: 0x0081EB7A
+    proof: "Descripteur T2b 'MISSION_CONFIG_INFO' dans .text"
+  tag_infinite_order:
+    addr: 0x0081ECAC
+    proof: "Descripteur T2b 'INFINITE_ORDER_ITEM' dans .text"

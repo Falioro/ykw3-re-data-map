@@ -1613,6 +1613,618 @@
           "exact_product": true
         }
       }
+    },
+    {
+      "file": "hackslash_chara_ability_0.01t.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/hackslash/hackslash_chara_ability_0.01t.cfg.bin",
+      "format": "t2b-32",
+      "size": 64240,
+      "nodes": 1068,
+      "string_table_offset": "0xf8c0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "CHARA_ABILITY_CONFIG_INFO": {
+          "count": 348,
+          "fields": 22,
+          "stride": 100,
+          "section_size": 34800,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "CHARA_ABILITY_EFFECT_INFO": {
+          "count": 262,
+          "fields": 18,
+          "stride": 84,
+          "section_size": 22008,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "CHARA_ABLITY_BUFF_EFFECT_INFO_DATA": {
+          "count": 125,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 2000,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "hackslash_cmd_5.00.09.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/hackslash/hackslash_cmd_5.00.09.cfg.bin",
+      "format": "t2b-32",
+      "size": 440384,
+      "nodes": 8011,
+      "string_table_offset": "0x6b110",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "HS_CMD_LINK_PARAM_DATA": {
+          "count": 1073,
+          "fields": 13,
+          "stride": 64,
+          "section_size": 68672,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "HS_CMD_PARAM": {
+          "count": 820,
+          "fields": 10,
+          "stride": 48,
+          "section_size": 39360,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "HS_CMD_PARAM_TRG": {
+          "count": 785,
+          "fields": 31,
+          "stride": 140,
+          "section_size": 109900,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "HS_CMD_PARAM_ACT": {
+          "count": 767,
+          "fields": 18,
+          "stride": 84,
+          "section_size": 64428,
+          "contiguous": false,
+          "exact_product": true
+        }
+      },
+      "invariants": [
+        {
+          "type": "tag_count_equal",
+          "tag": "HS_CMD_PARAM",
+          "other_file": "hackslash_cmd_menu_5.00.09.cfg.bin",
+          "other_tag": "HS_CMD_MENU_PARAM"
+        }
+      ]
+    },
+    {
+      "file": "hackslash_cmd_menu_5.00.09.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/hackslash/hackslash_cmd_menu_5.00.09.cfg.bin",
+      "format": "t2b-32",
+      "size": 33824,
+      "nodes": 872,
+      "string_table_offset": "0x82a0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "HS_CMD_MENU_PARAM": {
+          "count": 820,
+          "fields": 8,
+          "stride": 40,
+          "section_size": 32800,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "HS_CMD_CHAIN_MENU_PARAM_DATA": {
+          "count": 24,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 288,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "hackslash_cmd_ai_0.01t.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/hackslash/hackslash_cmd_ai_0.01t.cfg.bin",
+      "format": "t2b-32",
+      "size": 215952,
+      "nodes": 3360,
+      "string_table_offset": "0x33200",
+      "string_table_size": 5693,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "HACKSLASH_CMD_AI_PRESET_DATA_SUB_ACT": {
+          "count": 2031,
+          "fields": 16,
+          "stride": 76,
+          "section_size": 154356,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "HACKSLASH_CMD_AI_COND_DATA": {
+          "count": 348,
+          "fields": 26,
+          "stride": 116,
+          "section_size": 40368,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "hackslash_def_0.01t.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/hackslash/hackslash_def_0.01t.cfg.bin",
+      "format": "t2b-32",
+      "size": 12464,
+      "nodes": 356,
+      "string_table_offset": "0x2ad0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "HACKSLASH_ITEM_OBJ_PARAM": {
+          "count": 99,
+          "fields": 14,
+          "stride": 68,
+          "section_size": 6732,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "HACKSLASH_YOKAI_FAMILIY_DATA": {
+          "count": 98,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 1568,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "HACKSLASH_ITEM_POP_TIME_PARAM_DATA": {
+          "count": 36,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 720,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "hackslash_encount_0.02b.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/hackslash/hackslash_encount_0.02b.cfg.bin",
+      "format": "t2b-32",
+      "size": 66304,
+      "nodes": 226,
+      "string_table_offset": "0x57a0",
+      "string_table_size": 43638,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "ENEMY_SELECTION": {
+          "count": 124,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 1984,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "HS_ENCOUNT_TABLE": {
+          "count": 98,
+          "fields": 47,
+          "stride": 208,
+          "section_size": 20384,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "hackslash_obtaingame.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/hackslash/hackslash_obtaingame.cfg.bin",
+      "format": "t2b-32",
+      "size": 3888,
+      "nodes": 28,
+      "string_table_offset": "0xdb0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "HS_OBTAINGAME_INFO": {
+          "count": 15,
+          "fields": 49,
+          "stride": 216,
+          "section_size": 3240,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "HS_OBTAINGAME_RANK_INFO": {
+          "count": 6,
+          "fields": 5,
+          "stride": 28,
+          "section_size": 168,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "hackslash_technic_0.01t.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/hackslash/hackslash_technic_0.01t.cfg.bin",
+      "format": "t2b-32",
+      "size": 39488,
+      "nodes": 1405,
+      "string_table_offset": "0x99a0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "HACKSLASH_TECHNIC_INFO": {
+          "count": 1403,
+          "fields": 5,
+          "stride": 28,
+          "section_size": 39284,
+          "contiguous": true,
+          "exact_product": true
+        }
+      },
+      "invariants": [
+        {
+          "type": "tag_count_equal",
+          "tag": "HACKSLASH_TECHNIC_INFO",
+          "other_file": "hackslash_technic_menu_0.01t.cfg.bin",
+          "other_tag": "HACKSLASH_TECHNIC_MENU_INFO"
+        }
+      ]
+    },
+    {
+      "file": "hackslash_technic_menu_0.01t.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/hackslash/hackslash_technic_menu_0.01t.cfg.bin",
+      "format": "t2b-32",
+      "size": 28272,
+      "nodes": 1405,
+      "string_table_offset": "0x6dc0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "HACKSLASH_TECHNIC_MENU_INFO": {
+          "count": 1403,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 28060,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "hackslash_variable_config.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/hackslash/hackslash_variable_config.cfg.bin",
+      "format": "t2b-32",
+      "size": 4240,
+      "nodes": 257,
+      "string_table_offset": "0x1020",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "VALUE_INFO": {
+          "count": 255,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 4080,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "thunt_menu_config_0.03.51.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/treasure/thunt_menu_config_0.03.51.cfg.bin",
+      "format": "t2b-32",
+      "size": 608,
+      "nodes": 22,
+      "string_table_offset": "0x1c0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "THUNT_MENU_CONFIG_INFO": {
+          "count": 20,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 400,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "dungeon_5.00.43.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/map/random/dungeon_5.00.43.cfg.bin",
+      "format": "t2b-32",
+      "size": 1824,
+      "nodes": 50,
+      "string_table_offset": "0x630",
+      "string_table_size": 70,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "RANDOMMAP_DUNGEON_CONFIG": {
+          "count": 48,
+          "fields": 6,
+          "stride": 32,
+          "section_size": 1536,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "floordata_5.00.43.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/map/random/floordata_5.00.43.cfg.bin",
+      "format": "t2b-32",
+      "size": 9296,
+      "nodes": 309,
+      "string_table_offset": "0x1f90",
+      "string_table_size": 798,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "RANDOMMAP_LOTTERY_DATA": {
+          "count": 171,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 4104,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "RANDOMMAP_LOTTERY_CONFIG": {
+          "count": 47,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 564,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "RANDOMMAP_FLOOR_CONFIG": {
+          "count": 38,
+          "fields": 14,
+          "stride": 68,
+          "section_size": 2584,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "placementpattern_5.00.38.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/map/random/placementpattern_5.00.38.cfg.bin",
+      "format": "t2b-32",
+      "size": 18048,
+      "nodes": 643,
+      "string_table_offset": "0x4490",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "RANDOMMAP_ITEM_INFO": {
+          "count": 504,
+          "fields": 5,
+          "stride": 28,
+          "section_size": 14112,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "RANDOMMAP_TRAP_INFO": {
+          "count": 107,
+          "fields": 5,
+          "stride": 28,
+          "section_size": 2996,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "RANDOMMAP_TRAP_PLACEMENTS": {
+          "count": 11,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 132,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "mapparts_data.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/map/random/mapparts_data.cfg.bin",
+      "format": "t2b-32",
+      "size": 864,
+      "nodes": 22,
+      "string_table_offset": "0x1d0",
+      "string_table_size": 31,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "ROOM_DEFINE_PARTS": {
+          "count": 8,
+          "fields": 5,
+          "stride": 28,
+          "section_size": 224,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "MAP_PARTS_CONFIG": {
+          "count": 4,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 96,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "mapparts_common.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/map/random/mapparts_common.cfg.bin",
+      "format": "t2b-32",
+      "size": 1136,
+      "nodes": 20,
+      "string_table_offset": "0x390",
+      "string_table_size": 72,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "MAP_PARTS_COMMON": {
+          "count": 18,
+          "fields": 10,
+          "stride": 48,
+          "section_size": 864,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "hackslash_text_en.cfg.bin",
+      "phase": 4,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/hackslash/hackslash_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 7072,
+      "nodes": 128,
+      "string_table_offset": "0xa00",
+      "string_table_size": 4392,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "TEXT_INFO": {
+          "count": 126,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 2520,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "hackslash_technic_text_en.cfg.bin",
+      "phase": 4,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/hackslash/hackslash_technic_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 81136,
+      "nodes": 1000,
+      "string_table_offset": "0x108d0",
+      "string_table_size": 13182,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "NOUN_INFO": {
+          "count": 996,
+          "fields": 14,
+          "stride": 68,
+          "section_size": 67728,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "hackslash_chara_ability_text_en.cfg.bin",
+      "phase": 4,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/hackslash/hackslash_chara_ability_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 23824,
+      "nodes": 298,
+      "string_table_offset": "0x4610",
+      "string_table_size": 5720,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "NOUN_INFO": {
+          "count": 250,
+          "fields": 14,
+          "stride": 68,
+          "section_size": 17000,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "TEXT_INFO": {
+          "count": 44,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 880,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "mission_common_text_en.cfg.bin",
+      "phase": 4,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/hackslash/mission_common_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 4128,
+      "nodes": 98,
+      "string_table_offset": "0x7b0",
+      "string_table_size": 2048,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "TEXT_INFO": {
+          "count": 96,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 1920,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
     }
   ]
 }
