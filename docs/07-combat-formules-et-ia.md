@@ -1,0 +1,36 @@
+# 07 — Formules de combat, IA, Attitudes & Combats officiels
+
+Outil : [`tools/battle_calc.py`](../tools/battle_calc.py).  
+Adresses vérifiées : [`data/addresses.yml`](../data/addresses.yml) (section `battle_3x3`).
+
+## 1. Résolution centralisée des constantes (`battle_variable_config_0.01.cfg.bin`)
+
+- `227` entrées `VALUE_INFO` (`227 × 16 = 3 632` o, exact) indexées par CRC-32 IEEE.
+- `110 / 227` empreintes CRC-32 apparaissent directement dans les pools littéraux `.text` de `work/code.bin` (`0x00667C00..0x006C88FF` et `0x007D3800..0x007E60FF`).
+- Accesseur : **`btl_var_get_float(crc32, default)`** @ **`0x0066F6C4`** (singleton `.data` @ **`0x00906510`**).
+- Générateur aléatoire de combat : **`btl_rand_range(channel, max)`** @ **`0x00675490`** (tableau de contextes Xorshift128 `.bss` @ **`0x00951D98`**, pas `16` o).
+
+## 2. Sous-systèmes vérifiés dans `work/code.bin`
+
+| Sous-système | Adresse `.code` | Constantes `battle_variable_config` observées |
+|---|---|---|
+| Finalisation dégâts & garde | `0x0068FC40..0x0068FD0C` | Élémentaires `1.25 / 1.0 / 0.75` (`0x68FD3C..0x68FD44`), garde `0.5` (`0x68FEDC`) |
+| Précision / chances de toucher | `0x006906B0..0x00690798` | Bornes `98.0 / 5.0 / 75.0 / 98.0` (`0x69078C..0x690798`) |
+| Modificateurs Garde / Buffs | `0x00691580` | Facteurs `1.5 / 0.5 / 1.5 / 0.5 / 0.2` (`0x691624..0x691640`) |
+| Variance aléatoire des dégâts | `0x00691CE0` | Plage `90..110 %` (`0x691D5C..0x691D60`, `0x692394..0x692398`) |
+| Compatibilité élémentaire | `0x0069C800` | `1.25 / 1.0 / 0.75` (`0x69C948..0x69C950`) |
+| Tirage pondéré / Crit & bonus | `0x006ADDF0..0x006ADF08` | Paliers `0 / 20 / 30 / 50 / 80 / 100 %` (`0x6ADEEC..0x6ADF08`) |
+
+## 3. Ordre des tours, Purification, EXP & Argent
+
+- **`BTL_TURN_WAIT_TIME_INFO`** (`battle_config_0.03.08.cfg.bin`, `94 × 24 = 2 256` o, exact) : `[vitesse, attente_t0, attente_t1, attente_t2]` (ex. vitesse `1 → [156, 187, 123]`, vitesse `5 → [155, 186, 122]`, vitesse `8 → [154, 185, 121]`).
+- **`BTL_PURIFY_EXP_INFO`** (`120 × 24 = 2 880` o, exact) : `[seuil_niv, exp0, exp1, exp2]` (ex. `5 → [12, 18, 26]`, `10 → [25, 35, 45]`).
+- **`BTL_DROP_TABLE_INFO`** (`124 × 20 = 2 480` o, exact) et `battle_reward_0.03.29.cfg.bin` (`BTL_RWD_TITLE`, `9 × 28 = 252` o).
+
+## 4. IA, Attitudes & Combats officiels (compétitif)
+
+- **`battle_ai_0.01v.cfg.bin`** (`36 320` o, `1 594` nœuds) : `107` préréglages `BTL_CMD_AI_PRESET_DATA`, `130` sous-blocs `BTL_CMD_AI_PRESET_DATA_SUB`, `671` actions `BTL_CMD_AI_PRESET_DATA_SUB_ACT` (`671 × 32 = 21 472` o, exact).
+- **`battle_rule_config_0.01.cfg.bin`** (`41 648` o, `919` nœuds) : `134` ensembles de règles `BTL_RULE_INFO` et `515` lignes `BTL_RULE_INFO_RULE_DATA` (`515 × 72 = 37 080` o, exact) couvrant les restrictions des combats officiels/compétitifs.
+- **`battle_boss_config_0.01.cfg.bin`** (`6 640` o, `464` nœuds) : `61` définitions `BOSS_PHASE_INFO`, `111` phases `BOSS_PHASE_INFO_PAHSE` (`111 × 16 = 1 776` o, exact), `56` transitions.
+- **`chara_ability_5.00.40.cfg.bin`** (`95 328` o, `2 383` nœuds) : `519` talents `CHARA_ABILITY_CONFIG_INFO`, `520` entrées d'effets `CHARA_ABILITY_CONFIG_INFO_EFF_DATA` (`520 × 92 = 47 840` o, exact).
+- `[à confirmer]` Formules complètes de charge d'Âmultime, probabilités exactes d'apparition des Lueurs (Wisps) et pondération précise des attitudes (à valider via trace dynamique Azahar).

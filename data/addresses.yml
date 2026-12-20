@@ -83,3 +83,53 @@ save_and_crypto:
   crc32_poly_const:
     addr: 0x0075A7FC
     proof: "Constante CRC-32 IEEE 0xEDB88320 (autres occurrences 0x008A5DA0, 0x008C742C, 0x008CA904)"
+
+battle_3x3:
+  btl_var_get_float:
+    addr: 0x0066F6C4
+    proof: "Rizin pd @ 0x0066F6C4 : lookup CRC32 battle_variable_config via singleton 0x00906510"
+  btl_var_mgr_ptr:
+    addr: 0x00906510
+    proof: "Lit pool @ 0x0066F718 -> 0x00906510 (.data)"
+  btl_rand_range:
+    addr: 0x00675490
+    proof: "Rizin pd @ 0x00675490 : Xorshift128 canal r0 dans tableau 0x00951D98 (pas 16 o)"
+  btl_rng_array_base:
+    addr: 0x00951D98
+    proof: "Lit pool @ 0x006754D0 -> 0x00951D98 (.bss)"
+  btl_damage_finalize:
+    addr: 0x0068FC40
+    proof: "Rizin pd @ 0x0068FC40..0x0068FD0C : lit pool multiplicateurs elem 1.25/1.0/0.75 (@0x68FD3C..0x68FD44) & garde 0.5 (@0x68FEDC)"
+  btl_accuracy_calc:
+    addr: 0x006906B0
+    proof: "Rizin pd @ 0x006906B0 : lit pool bornes precision 98.0/5.0/75.0/98.0 (@0x69078C..0x690798)"
+  btl_guard_mod:
+    addr: 0x00691580
+    proof: "Lit pool modificateurs 1.5/0.5/1.5/0.5/0.2 (@0x691624..0x691640)"
+  btl_variance_90_110:
+    addr: 0x00691CE0
+    proof: "Lit pool variance 90..110 (@0x691D5C..0x691D60 et 0x692394..0x692398)"
+  btl_crit_or_outcome_bucket:
+    addr: 0x006ADDF0
+    proof: "Rizin pd @ 0x006ADDF0 : tirage pondere via 0x00675490 et paliers 0/20/30/50/80/100 (@0x6ADEEC..0x6ADF08)"
+  btl_elem_compat:
+    addr: 0x0069C800
+    proof: "Lit pool compatibilite elementaire 1.25/1.0/0.75 (@0x69C948..0x69C950)"
+  btl_tag_target_range:
+    addr: 0x00818DF4
+    proof: "Rizin ps @ 0x00818DF4 : 'SKILL_TARGET_RANGE_INFO_LIST_BEG'"
+  btl_tag_turn_wait:
+    addr: 0x0081A0AC
+    proof: "Rizin ps @ 0x0081A0AC : 'BTL_TURN_WAIT_TIME_INFO_LIST_BEG'"
+  btl_tag_field_eff:
+    addr: 0x0081A4D8
+    proof: "Rizin ps @ 0x0081A4D8 : 'BTL_FIELD_EFF_INFO_LIST_BEG'"
+  btl_cfg_res_path_ptr:
+    addr: 0x0090C5B0
+    proof: ".data -> 'data/res/battle/battle_config_0.03.08.cfg.bin' (@0x008E7D94)"
+  btl_var_res_path_ptr:
+    addr: 0x0090C5B8
+    proof: ".data -> 'data/res/battle/battle_variable_config_0.01.cfg.bin' (@0x008E6C14)"
+  btl_blaster_xq_path_ptr:
+    addr: 0x0090C55C
+    proof: ".data -> 'seq/battle/BattleMenu_Ex_Blaster.xq' (@0x008EBC80)"
