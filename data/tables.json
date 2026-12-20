@@ -2225,6 +2225,664 @@
           "exact_product": true
         }
       }
+    },
+    {
+      "file": "weather_forecast.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/weather/weather_forecast.cfg.bin",
+      "format": "t2b-32",
+      "size": 3936,
+      "nodes": 150,
+      "string_table_offset": "0x920",
+      "string_table_size": 1260,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "WEATHER_FORECAST_INFO_DATA_RATE": {
+          "count": 91,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 1456,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "WEATHER_FORECAST_INFO_DATA": {
+          "count": 18,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 432,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "habitat_config.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/map/habitat_config.cfg.bin",
+      "format": "t2b-32",
+      "size": 5136,
+      "nodes": 209,
+      "string_table_offset": "0x1390",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "HABITAT_INFO": {
+          "count": 207,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 4968,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "yokaispot_common_0.01.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/map/yokaispot_common_0.01.cfg.bin",
+      "format": "t2b-32",
+      "size": 38784,
+      "nodes": 746,
+      "string_table_offset": "0x8560",
+      "string_table_size": 4404,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "YS_NPC": {
+          "count": 310,
+          "fields": 5,
+          "stride": 28,
+          "section_size": 8680,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "YS_YOKAI": {
+          "count": 228,
+          "fields": 9,
+          "stride": 44,
+          "section_size": 10032,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "YS_DATA": {
+          "count": 202,
+          "fields": 16,
+          "stride": 76,
+          "section_size": 15352,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "common_enc_0.01.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/battle/common_enc_0.01.cfg.bin",
+      "format": "t2b-32",
+      "size": 80000,
+      "nodes": 1135,
+      "string_table_offset": "0x133d0",
+      "string_table_size": 1002,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "ENCOUNT_CHARA": {
+          "count": 782,
+          "fields": 8,
+          "stride": 40,
+          "section_size": 31280,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "ENCOUNT_TABLE": {
+          "count": 349,
+          "fields": 30,
+          "stride": 136,
+          "section_size": 47464,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "quest_layout_0.03.09.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/quest/quest_layout_0.03.09.cfg.bin",
+      "format": "t2b-32",
+      "size": 3568,
+      "nodes": 145,
+      "string_table_offset": "0xda0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "DATA_ITEM": {
+          "count": 144,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 3456,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "quest_mistery_config_0.01.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/quest/quest_mistery_config_0.01.cfg.bin",
+      "format": "t2b-32",
+      "size": 2720,
+      "nodes": 132,
+      "string_table_offset": "0x970",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "QUEST_MISTERY_EVIDENCE": {
+          "count": 78,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 1560,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "QUEST_MISTERY_CONFIG": {
+          "count": 25,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 400,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "wanted_config_0.01u.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/quest/wanted_config_0.01u.cfg.bin",
+      "format": "t2b-32",
+      "size": 5456,
+      "nodes": 280,
+      "string_table_offset": "0x12e0",
+      "string_table_size": 246,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "WANTED_INFO_CHARA": {
+          "count": 90,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 1800,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "WANTED_INFO": {
+          "count": 58,
+          "fields": 5,
+          "stride": 28,
+          "section_size": 1624,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "cleaner_base_rew_0.03.51.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/cleaner/cleaner_base_rew_0.03.51.cfg.bin",
+      "format": "t2b-32",
+      "size": 256,
+      "nodes": 7,
+      "string_table_offset": "0xc0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "BASE_DATA": {
+          "count": 7,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 168,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "cleaner_level_setting_0.01.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/cleaner/cleaner_level_setting_0.01.cfg.bin",
+      "format": "t2b-32",
+      "size": 352,
+      "nodes": 11,
+      "string_table_offset": "0xe0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "LEVEL_DATA": {
+          "count": 9,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 180,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "enen_tunnel_event.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/enen_tunnel/enen_tunnel_event.cfg.bin",
+      "format": "t2b-32",
+      "size": 24800,
+      "nodes": 661,
+      "string_table_offset": "0x4b50",
+      "string_table_size": 4634,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "ENEN_TUNNEL_EVENT_PARAM_PATTERN": {
+          "count": 290,
+          "fields": 9,
+          "stride": 44,
+          "section_size": 12760,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "ENEN_TUNNEL_EVENT_PARAM": {
+          "count": 97,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 2328,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "music_game_0.03.38.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/music_game/music_game_0.03.38.cfg.bin",
+      "format": "t2b-32",
+      "size": 19888,
+      "nodes": 784,
+      "string_table_offset": "0x4860",
+      "string_table_size": 964,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "MUSIC_GAME_REWARD_ITEM": {
+          "count": 680,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 16320,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "MUSIC_GAME_INFO": {
+          "count": 34,
+          "fields": 7,
+          "stride": 36,
+          "section_size": 1224,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "MUSIC_GAME_REWARD": {
+          "count": 32,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 384,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "lottery_config_0.03.03.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/lottery/lottery_config_0.03.03.cfg.bin",
+      "format": "t2b-32",
+      "size": 6208,
+      "nodes": 253,
+      "string_table_offset": "0x13d0",
+      "string_table_size": 721,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "LOTTERY_INFO_RANK_PRIZE": {
+          "count": 132,
+          "fields": 5,
+          "stride": 28,
+          "section_size": 3696,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "LOTTERY_LASTONE_RATE": {
+          "count": 46,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 552,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "LOTTERY_INFO_RANK": {
+          "count": 20,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 240,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "scratch_config_0.03.21.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/scratch/scratch_config_0.03.21.cfg.bin",
+      "format": "t2b-32",
+      "size": 10992,
+      "nodes": 747,
+      "string_table_offset": "0x26c0",
+      "string_table_size": 369,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "SCRATCH_INFO_RANK_PRIZE": {
+          "count": 270,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 4320,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "SCRATCH_INFO_RANK": {
+          "count": 108,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 1296,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "robotbattle_variable_config.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/robotbattle/robotbattle_variable_config.cfg.bin",
+      "format": "t2b-32",
+      "size": 432,
+      "nodes": 19,
+      "string_table_offset": "0x140",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "VALUE_INFO": {
+          "count": 17,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 272,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "pierrot_def_0.01t.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/pierrot/pierrot_def_0.01t.cfg.bin",
+      "format": "t2b-32",
+      "size": 560,
+      "nodes": 8,
+      "string_table_offset": "0x120",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "HACKSLASH_ITEM_OBJ_PARAM": {
+          "count": 3,
+          "fields": 13,
+          "stride": 64,
+          "section_size": 192,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "qr_config_0.01r.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/qr/qr_config_0.01r.cfg.bin",
+      "format": "t2b-32",
+      "size": 130432,
+      "nodes": 2532,
+      "string_table_offset": "0x1fb50",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "QR2_INFO": {
+          "count": 2228,
+          "fields": 11,
+          "stride": 52,
+          "section_size": 115856,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "QR1_INFO": {
+          "count": 256,
+          "fields": 11,
+          "stride": 52,
+          "section_size": 13312,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "QR_RAND_TABLE_INFO_DATA": {
+          "count": 16,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 256,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "QR1_RAND_INFO": {
+          "count": 8,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 128,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "password_config_0.05.05.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/password/password_config_0.05.05.cfg.bin",
+      "format": "t2b-32",
+      "size": 3008,
+      "nodes": 61,
+      "string_table_offset": "0xb40",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "PASSWORD_INFO": {
+          "count": 59,
+          "fields": 10,
+          "stride": 48,
+          "section_size": 2832,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "creature_dictionary.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/item/creature_dictionary.cfg.bin",
+      "format": "t2b-32",
+      "size": 10336,
+      "nodes": 244,
+      "string_table_offset": "0x2600",
+      "string_table_size": 437,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "CREATURE_DICTIONARY_INFO": {
+          "count": 242,
+          "fields": 8,
+          "stride": 40,
+          "section_size": 9680,
+          "contiguous": true,
+          "exact_product": true
+        }
+      },
+      "invariants": [
+        {
+          "type": "tag_count_equal",
+          "tag": "CREATURE_DICTIONARY_INFO",
+          "other_file": "item_config_0.03.46.cfg.bin",
+          "other_tag": "ITEM_CREATURE"
+        }
+      ]
+    },
+    {
+      "file": "creature_reward_config.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/shop/creature_reward_config.cfg.bin",
+      "format": "t2b-32",
+      "size": 720,
+      "nodes": 24,
+      "string_table_offset": "0x1f0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "CREATURE_BONUS_ITEM": {
+          "count": 16,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 384,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "CREATURE_BONUS": {
+          "count": 2,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 24,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "mapfunc_valid.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/zombienight/mapfunc_valid.cfg.bin",
+      "format": "t2b-32",
+      "size": 3792,
+      "nodes": 96,
+      "string_table_offset": "0x610",
+      "string_table_size": 2100,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "MAP_FUNC_PARAM": {
+          "count": 94,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 1504,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "train_config_0.01.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/train/train_config_0.01.cfg.bin",
+      "format": "t2b-32",
+      "size": 10752,
+      "nodes": 216,
+      "string_table_offset": "0x1e50",
+      "string_table_size": 2483,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "TRAIN_EVENT_DATA": {
+          "count": 77,
+          "fields": 11,
+          "stride": 52,
+          "section_size": 4004,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "TRAIN_STATION_TRAIN": {
+          "count": 48,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 576,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "TRAIN_STATION": {
+          "count": 22,
+          "fields": 19,
+          "stride": 88,
+          "section_size": 1936,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "trophy_config_0.01.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/sys/trophy_config_0.01.cfg.bin",
+      "format": "t2b-32",
+      "size": 5248,
+      "nodes": 77,
+      "string_table_offset": "0x990",
+      "string_table_size": 2663,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "TROPHY_INFO": {
+          "count": 75,
+          "fields": 6,
+          "stride": 32,
+          "section_size": 2400,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
     }
   ]
 }

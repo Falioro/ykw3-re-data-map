@@ -236,3 +236,62 @@ hackslash:
   tag_infinite_order:
     addr: 0x0081ECAC
     proof: "Descripteur T2b 'INFINITE_ORDER_ITEM' dans .text"
+
+world_and_minigames:
+  common_enc_res_ptr:
+    addr: 0x0090C1A0
+    proof: ".data -> 'data/res/battle/common_enc_0.01.cfg.bin' (@0x008E68C8)"
+  quest_cfg_res_ptr:
+    addr: 0x0090C1E4
+    proof: ".data -> 'data/res/quest/quest_config_0.03.09.cfg.bin' (@0x008E7F30)"
+  password_cfg_res_ptr:
+    addr: 0x0090C208
+    proof: ".data -> 'data/res/password/password_config_0.05.05.cfg.bin' (@0x008E7B2C)"
+  trophy_cfg_res_ptr:
+    addr: 0x0090C218
+    proof: ".data -> 'data/res/sys/trophy_config_0.01.cfg.bin' (@0x008E6E60)"
+  qr_cfg_res_ptr:
+    addr: 0x0090C224
+    proof: ".data -> 'data/res/qr/qr_config_0.01r.cfg.bin' (@0x008E9C5C)"
+  wanted_cfg_res_ptr:
+    addr: 0x0090C228
+    proof: ".data -> 'data/res/quest/wanted_config_0.01u.cfg.bin' (@0x008EA7A8)"
+  weather_sched_res_ptr:
+    addr: 0x0090C230
+    proof: ".data -> 'data/res/weather/weather_schedule_0.01.cfg.bin' (@0x008E69E4)"
+  music_game_res_ptr:
+    addr: 0x0090C248
+    proof: ".data -> 'data/res/music_game/music_game_0.03.38.cfg.bin' (@0x008E7E30)"
+  creature_dict_res_ptr:
+    addr: 0x0090C298
+    proof: ".data -> 'data/res/item/creature_dictionary.cfg.bin' (@0x008EABC4)"
+  weather_forecast_res_ptr:
+    addr: 0x0090C5E8
+    proof: ".data -> 'data/res/weather/weather_forecast.cfg.bin' (@0x008EA6A8)"
+  scratch_cfg_res_ptr:
+    addr: 0x0090C5EC
+    proof: ".data -> 'data/res/scratch/scratch_config_0.03.21.cfg.bin' (@0x008E75F4)"
+  lottery_cfg_res_ptr:
+    addr: 0x0090C5F0
+    proof: ".data -> 'data/res/lottery/lottery_config_0.03.03.cfg.bin' (@0x008E7738)"
+  zombienight_mapfunc_ptr:
+    addr: 0x0090C6E8
+    proof: ".data -> 'data/res/zombienight/mapfunc_valid.cfg.bin' (@0x008E8ACC)"
+  pierrot_def_res_ptr:
+    addr: 0x0090C738
+    proof: ".data -> 'data/res/pierrot/pierrot_def_0.01t.cfg.bin' (@0x008EA2CC)"
+  robotbattle_var_res_ptr:
+    addr: 0x0090C758
+    proof: ".data -> 'data/res/robotbattle/robotbattle_variable_config.cfg.bin' (@0x008E9088)"
+  cleaner_base_rew_res_ptr:
+    addr: 0x0090C76C
+    proof: ".data -> 'data/res/cleaner/cleaner_base_rew_0.03.51.cfg.bin' (@0x008E7684)"
+  habitat_cfg_res_ptr:
+    addr: 0x0090C778
+    proof: ".data -> 'data/res/map/habitat_config.cfg.bin' (@0x008E9198)"
+  yokaispot_common_res_ptr:
+    addr: 0x0090C7A4
+    proof: ".data -> 'data/res/map/yokaispot_common_0.01.cfg.bin' (@0x008E6BB4)"
+  enen_tunnel_res_ptr:
+    addr: 0x0090C7D4
+    proof: ".data -> 'data/res/enen_tunnel/enen_tunnel_event.cfg.bin' (@0x008E8FAC)"

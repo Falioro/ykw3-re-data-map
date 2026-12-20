@@ -24,4 +24,4 @@ Outil : [`tools/yokai.py`](../tools/yokai.py).
 
 ## 4. Porteurs de montre (Nathan / Ariane)
 
-- Scénarisation duale gérée par `data/res/phs/c01..c98/*_trigger_0.01.cfg.bin` (`16` fichiers) et `seq/phs/` (`20` scripts `.xq`), documentée en Phase 5 (`docs/14-protagonistes-horloge-meteo.md`).
+- Scénarisation duale gérée par `data/res/phs/c01..c98/*_trigger_0.01.cfg.bin` (`16` fichiers) et `seq/phs/` (`20` scripts `.xq`), documentée dans [14-protagonistes-horloge-meteo.md](14-protagonistes-horloge-meteo.md).
