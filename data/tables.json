@@ -399,6 +399,70 @@
           "section_size": 36500,
           "contiguous": true,
           "exact_product": true
+        },
+        "ITEM_CREATURE": {
+          "count": 242,
+          "fields": 18,
+          "stride": 84,
+          "section_size": 20328,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "ITEM_IMPORTANT": {
+          "count": 193,
+          "fields": 17,
+          "stride": 80,
+          "section_size": 15440,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "ITEM_FLAG_MANAGE": {
+          "count": 174,
+          "fields": 17,
+          "stride": 80,
+          "section_size": 13920,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "ITEM_EQUIPMENT": {
+          "count": 83,
+          "fields": 22,
+          "stride": 100,
+          "section_size": 8300,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "ITEM_HACKSLASH_BATTLE": {
+          "count": 59,
+          "fields": 23,
+          "stride": 104,
+          "section_size": 6136,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "ITEM_HACKSLASH_EQUIPMENT": {
+          "count": 45,
+          "fields": 22,
+          "stride": 100,
+          "section_size": 4500,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "ITEM_HACKSLASH_EQUIPMENT_SKILL": {
+          "count": 45,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 540,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "ITEM_HIDDEN_TREASURE": {
+          "count": 4,
+          "fields": 17,
+          "stride": 80,
+          "section_size": 320,
+          "contiguous": true,
+          "exact_product": true
         }
       },
       "invariants": [
@@ -411,6 +475,11 @@
           "type": "tag_count_equal",
           "tag": "ITEM_SOUL",
           "other_tag": "ITEM_SOUL_REF_SOUL_SKILL"
+        },
+        {
+          "type": "tag_count_equal",
+          "tag": "ITEM_HACKSLASH_EQUIPMENT",
+          "other_tag": "ITEM_HACKSLASH_EQUIPMENT_SKILL"
         }
       ]
     },
@@ -1223,6 +1292,323 @@
           "fields": 14,
           "stride": 68,
           "section_size": 26112,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "yokai_circle_config_0.01s.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/character/yokai_circle_config_0.01s.cfg.bin",
+      "format": "t2b-32",
+      "size": 4144,
+      "nodes": 221,
+      "string_table_offset": "0xf40",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "YOKAI_CIRCLE_INFO_DATA": {
+          "count": 129,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 2064,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "YOKAI_CIRCLE_INFO": {
+          "count": 30,
+          "fields": 8,
+          "stride": 40,
+          "section_size": 1200,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "avatar_buildup_config_0.01.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/avatar/avatar_buildup_config_0.01.cfg.bin",
+      "format": "t2b-32",
+      "size": 8304,
+      "nodes": 441,
+      "string_table_offset": "0x1c80",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "AVATAR_BUILD_SKILL": {
+          "count": 100,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 1200,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "AVATAR_LEARN_SKILL_INFO": {
+          "count": 69,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 1104,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "AVATAR_BUILD_INFO": {
+          "count": 58,
+          "fields": 6,
+          "stride": 32,
+          "section_size": 1856,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "AVATAR_BUILD_MAGIC": {
+          "count": 42,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 504,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "avatar_create_menu_config_0.02d.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/avatar/avatar_create_menu_config_0.02d.cfg.bin",
+      "format": "t2b-32",
+      "size": 464,
+      "nodes": 9,
+      "string_table_offset": "0x140",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "MENU_AVATAR_INFO": {
+          "count": 7,
+          "fields": 8,
+          "stride": 40,
+          "section_size": 280,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "dream_medal_load_0.05.07.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/summon/dream_medal_load_0.05.07.cfg.bin",
+      "format": "t2b-32",
+      "size": 17552,
+      "nodes": 580,
+      "string_table_offset": "0x2760",
+      "string_table_size": 7216,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "MEDAL_LOAD_VALID": {
+          "count": 202,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 4040,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "MEDAL_LOAD_CFG": {
+          "count": 187,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 2992,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "MEDAL_LOAD_CFG_REF_VALID": {
+          "count": 187,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 2992,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "summon_setting.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/summon/summon_setting.cfg.bin",
+      "format": "t2b-32",
+      "size": 8048,
+      "nodes": 493,
+      "string_table_offset": "0x1ee0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "YOUKAI_SUMMON_INFO": {
+          "count": 491,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 7856,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "gym_config_0.01.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/gym/gym_config_0.01.cfg.bin",
+      "format": "t2b-32",
+      "size": 12928,
+      "nodes": 473,
+      "string_table_offset": "0x2100",
+      "string_table_size": 2806,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "GYM_TOURNAMENT_ENC_INFO_DATA": {
+          "count": 80,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 1280,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "GYM_BOSS_SINGLE_INFO": {
+          "count": 35,
+          "fields": 10,
+          "stride": 48,
+          "section_size": 1680,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "GYM_BOSS_RUSH_ENC_INFO_DATA": {
+          "count": 28,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 448,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "chara_desc_text_en.cfg.bin",
+      "phase": 3,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/chara_desc_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 100928,
+      "nodes": 755,
+      "string_table_offset": "0x3b00",
+      "string_table_size": 85703,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "TEXT_INFO": {
+          "count": 753,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 15060,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "capsule_text_en.cfg.bin",
+      "phase": 3,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/capsule_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 67488,
+      "nodes": 741,
+      "string_table_offset": "0x4570",
+      "string_table_size": 49590,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "TEXT_INFO": {
+          "count": 739,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 17736,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "gym_text_en.cfg.bin",
+      "phase": 3,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/gym_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 2960,
+      "nodes": 77,
+      "string_table_offset": "0x600",
+      "string_table_size": 1307,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "TEXT_INFO": {
+          "count": 75,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 1500,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "charamakemenu_text_en.cfg.bin",
+      "phase": 3,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/menu/charamakemenu_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 880,
+      "nodes": 12,
+      "string_table_offset": "0xf0",
+      "string_table_size": 523,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "TEXT_INFO": {
+          "count": 10,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 200,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "combinemenu_text_en.cfg.bin",
+      "phase": 3,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/menu/combinemenu_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 1296,
+      "nodes": 19,
+      "string_table_offset": "0x180",
+      "string_table_size": 789,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "TEXT_INFO": {
+          "count": 17,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 340,
           "contiguous": true,
           "exact_product": true
         }

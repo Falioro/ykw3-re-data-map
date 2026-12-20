@@ -133,3 +133,53 @@ battle_3x3:
   btl_blaster_xq_path_ptr:
     addr: 0x0090C55C
     proof: ".data -> 'seq/battle/BattleMenu_Ex_Blaster.xq' (@0x008EBC80)"
+
+progression_yokai:
+  chara_base_res_ptr:
+    addr: 0x0090C15C
+    proof: ".data -> 'data/res/character/chara_base_0.03.25.cfg.bin' (@0x008E7B8C)"
+  chara_param_res_ptr:
+    addr: 0x0090C160
+    proof: ".data -> 'data/res/character/chara_param_0.03.25.cfg.bin' (@0x008E7BE8)"
+  combine_cfg_res_ptr:
+    addr: 0x0090C204
+    proof: ".data -> 'data/res/shop/combine_config_0.03.43.cfg.bin' (@0x008E7918)"
+  dream_medal_res_ptr:
+    addr: 0x0090C250
+    proof: ".data -> 'data/res/summon/dream_medal_load_0.05.07.cfg.bin' (@0x008E7D60)"
+  avatar_cfg_res_ptr:
+    addr: 0x0090C264
+    proof: ".data -> 'data/res/avatar/avatar_config_0.07.10.cfg.bin' (@0x008E65B0)"
+  avatar_buildup_res_ptr:
+    addr: 0x0090C26C
+    proof: ".data -> 'data/res/avatar/avatar_buildup_config_0.01.cfg.bin' (@0x008E6DA0)"
+  aura_cfg_res_ptr:
+    addr: 0x0090C278
+    proof: ".data -> 'data/res/aura/aura_config_0.03.19.cfg.bin' (@0x008E7F88)"
+  gym_cfg_res_ptr:
+    addr: 0x0090C5CC
+    proof: ".data -> 'data/res/gym/gym_config_0.01.cfg.bin' (@0x008E6D4C)"
+  yokai_circle_res_ptr:
+    addr: 0x0090C5E4
+    proof: ".data -> 'data/res/character/yokai_circle_config_0.01s.cfg.bin' (@0x008E9FA8)"
+  tag_chara_evolve:
+    addr: 0x00816BAC
+    proof: "Descripteur T2b 'CHARA_EVOLVE_INFO' dans .text"
+  tag_chara_friend_rate:
+    addr: 0x00816BF8
+    proof: "Descripteur T2b 'CHARA_FRIEND_RATE_INFO' dans .text"
+  tag_item_soul_ref:
+    addr: 0x00817618
+    proof: "Descripteur T2b 'ITEM_SOUL_REF_SOUL_SKILL' dans .text"
+  tag_aura_info:
+    addr: 0x008188B2
+    proof: "Descripteur T2b 'AURA_INFO' dans .text"
+  tag_avatar_parts:
+    addr: 0x0081BE1C
+    proof: "Descripteur T2b 'AVATAR_PARTS_DATA' dans .text"
+  tag_combine_info:
+    addr: 0x0081C492
+    proof: "Descripteur T2b 'COMBINE_INFO' dans .text"
+  tag_legend_data:
+    addr: 0x0082322C
+    proof: "Descripteur T2b 'LEGEND_DATA_CONFIG' dans .text"
