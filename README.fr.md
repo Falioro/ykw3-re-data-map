@@ -1,7 +1,7 @@
 # ykw3-re-data-map
 
 [![Tests](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml/badge.svg)](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml)
-[![Release v0.7.0](https://img.shields.io/badge/release-v0.7.0-blue.svg)](CHANGELOG.md)
+[![Release v0.8.0](https://img.shields.io/badge/release-v0.8.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
 
@@ -37,7 +37,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | 01 | [RomFS & ARC0](docs/01-romfs-arc0.md) | IVFC L3, `yw_a.fa` (`53 128` fichiers), `yw_lg_en.fa` (`9 010` fichiers), L5CC, CRC32 100 % | 🟡 |
 | 02 | [CfgBin](docs/02-cfgbin.md) | Format `.cfg.bin` T2b-32 (drapeau CP932/UTF-8 `buf[-0x0A]`, `14 827` fichiers scannés, `0` erreur) | ✅ |
 | 03 | [Tables](docs/03-tables.md) | `98` tables `.cfg.bin` validées dans `data/tables.json` (`count × stride == section_size`) | ✅ |
-| 04 | [RAM & Sauvegarde](docs/04-ram-et-save.md) | `head.yw` (`0x0052166C`), `%s_game%d.yw` (`0x0059A978`), `YWCipher` (`0x008A752E`/`0x00777234`/`0x00213E64`/`0x00213F00`), vtable AES-128 `0x008D723C` | 🟡 |
+| 04 | [RAM & Sauvegarde](docs/04-ram-et-save.md) | `head.yw` (`420` o, **`YWCipher` déchiffré bit-à-bit**), `sys1.yw` (`188` o, `0xFFFE`), `game1.yw` (`113 856` o, nonce AES-128-CCM), vtable AES-128 `0x008D723C` | 🟡 |
 | 05 | [Scripts `XQ32` & `XPCK`](docs/05-xq-et-conteneurs.md) | `XQ32` (`4 679` `.xq` : `func=24`, `jump=12`, `instr=12`, `arg=8`) & `XPCK` (`1 670` `.pck`, `17 295` `.xc`) | ✅ |
 | 06 | [Grille de combat 3×3](docs/06-combat-grille-3x3.md) | Grille 3×3, `SKILL_TARGET_RANGE_INFO` (`74×24`), pièges `BTL_FIELD_EFF_INFO` (`48×92`), `BATTLE_COMMAND` (`669 == 669`), Blaster `.xq` | 🟡 |
 | 07 | [Formules de combat & IA](docs/07-combat-formules-et-ia.md) | `110/227` hashes `battle_variable_config` dans `.text` (`0x0066F6C4`, `0x00675490`, `0x0068FC40`, `0x006906B0`, `0x00691CE0`, `0x006ADDF0`), IA (`107`), règles officielles (`134`) | 🟡 |
@@ -53,7 +53,8 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | 17 | [Méthodologie RE](docs/17-methodologie-re.md) | Procédure complète : `lzss`/`arc0`/`cfgbin`/`xq`, Rizin `0.9.1`, corrélation CRC-32 `.text`, Azahar GDB (`-g 24689`) | ✅ |
 | 18 | [Catalogue Yo-kai & Boss](docs/18-catalogue-yokai-et-boss.md) | Effectifs & schémas vérifiés : `CHARA_BASE` (`951`), `CHARA_PARAM` (`1 156`), `BOSS_PARTS` (`311`), Médaillier (`698`), `SKILL_CONFIG` (`2 497`) | ✅ |
 | 19 | [Catalogue Objets & Âmes](docs/19-catalogue-objets-et-ames.md) | Répartition exacte des `1 872` objets (`== item_text_en NOUN_INFO`) : Âmes, Consommables, Créatures, Équipements, Busters T | ✅ |
-| 20 | [Catalogue Boutiques & Fusions](docs/20-catalogue-boutiques-fusions.md) | Effectifs vérifiés : `84 == 84` boutiques, `another_shop` (`155`), `purchase_campaign` (`208`), `combine_config` (`111`), Friendbook (`75`) | 🟡 |
+| 20 | [Catalogue Boutiques & Fusions](docs/20-catalogue-boutiques-fusions.md) | Effectifs vérifiés : `84 == 84` boutiques, `another_shop` (`155`), `purchase_campaign` (`208`), `combine_config` (`111`), Friendbook (`75`) | ✅ |
+| 21 | [Différences EN vs FR](docs/21-differences-en-fr.md) | `CTR-P-ALZP` (`001D6800`) vs `CTR-P-ALZF` (`001D6900`) : `yw_a.fa` identique bit-à-bit, `93` o de diff `.code`, `3 032` assets localisés | ✅ |
 | 99 | [Impasses](docs/99-impasses.md) | Hypothèses réfutées (`yw3_a.fa` vs `yw_a.fa`, T2b `-0x0B` vs `-0x0A`, pas `XQ32`, HTTP 403 Mt. Wildwood) | — |
 
 ✅ prouvé · 🟡 partiel (points `[à confirmer]` ouverts) · ❌ inconnu
@@ -70,7 +71,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | `tools/xq.py` | Inspecter et décompresser les scripts `XQ32` (`.xq`) et archives `XPCK` (`.pck`, `.xc`) |
 | `tools/validate.py` | Valider en lecture seule les tables extraites contre [`data/tables.json`](data/tables.json) |
 | `tools/rng.py` | Implémentations bit-à-bit `Lcg` (`0x0017DEE0`), `Xorshift128` (`0x00123240`/`0x00758D7C`), `Mt19937` (`0x002B1AA0`) |
-| `tools/yw_save.py` | AES-128 pur stdlib (expansion FIPS 197 / bloc / CTR), CRC-32 IEEE et inspecteur d'en-tête |
+| `tools/yw_save.py` | **`YWCipher` bit-à-bit** (`head.yw` déchiffré/re-chiffré vérifié), AES-128 pur stdlib (FIPS 197) et CRC-32 IEEE |
 | `tools/capsule.py` | Inspecter les machines Crank-a-kai, tables de lots, taux et tirages pondérés |
 | `tools/battle_calc.py` | Modificateurs dégâts/précision 3×3 et parseurs `BTL_TURN_WAIT_TIME_INFO` / `BTL_FIELD_EFF_INFO` / `VALUE_INFO` |
 | `tools/yokai.py` | Résumer bases/params Yo-kai, évolutions, amitié, légendaires, cercles et auras |

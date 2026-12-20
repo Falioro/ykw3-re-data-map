@@ -1,17 +1,19 @@
-"""Utilitaires de sauvegarde et chiffrement AES-128 pour Yo-kai Watch 3 (`head.yw`, `game%d.yw`).
+"""Utilitaires de sauvegarde (`YWCipher` & AES-128) pour Yo-kai Watch 3 (`head.yw`, `sys1.yw`, `game%d.yw`).
 
-Preuves statiques dans `work/code.bin` (`CTR-P-ALZP`, base ARM32 `0x00100000`) :
-- Chaînes de sauvegarde : `head.yw` @ `0x0052166C` (ref `0x00521548`), `sdmyw3:/yw_conv`
-  @ `0x0059A064`, `%s_game%d.yw` @ `0x0059A978` (refs `0x0059A05C`, `0x0074B100`).
-- Gestionnaire `game%d.yw` @ `0x0059A088` (pointeur singleton `.data` `0x009061C4`).
-- AES-128 : S-box @ `0x008AD530` (`.ro`, refs `0x0084E8F8`, `0x0084EF04`),
-  expansion de clé (44 mots = 11 clés rondes) @ `0x0084E888..0x0084E8F4`,
-  chiffrement de bloc (10 rondes) @ `0x0084E8FC`.
-- CRC-32 IEEE (`0xEDB88320`) @ `0x0075A7FC`, `0x008A5DA0`, `0x008C742C`, `0x008CA904`.
-
-La dérivation exacte des clés par slot et l'arbre complet des sections `game1.yw`
-nécessitent une sauvegarde réelle `[à confirmer]` ; ce module fournit AES-128 pur Python
-stdlib (expansion de clé + bloc + CTR/CCM-like) et la vérification CRC-32/en-têtes.
+Preuves vérifiées sur `work/code.bin` (`CTR-P-ALZP`, base ARM32 `0x00100000`) et sur un vrai
+dump de sauvegarde Azahar (`head.yw` `420` o, `sys1.yw` `188` o, `game1.yw` `113 856` o) :
+- `head.yw` (`420` o = `412` o chiffrés + pied `(crc32_enc, seed)` de `8` o) : déchiffré **bit-à-bit**
+  via **`YWCipher`** :
+  - `ODD_PRIMES[256]` (`u16`, `3..1621`) @ `.ro 0x008A752E`.
+  - Seeder Xorshift128 (`0x6C078965`, `range(3)`, `state[3]` fixe `0x03DF95B3`) @ `0x00779D48`.
+  - Initialisation S-box (`0x1000` tours, `r = next % 0x10000`, swap indirect `sbox[sbox[a]], sbox[sbox[b]]`) @ `0x00777234`.
+  - Flux XOR `decrypt` @ `0x00213E64` / `encrypt` @ `0x00213F00` (CRC-32 @ `0x001FE988`).
+  - En clair : en-tête `0xFFFE`, noms UTF-8 des 2 protagonistes à `0x20` et `0x38`, pied `0xFFFE`.
+- `sys1.yw` (`188` o = `0xBC`) : conteneur non chiffré (`0xFFFE` en tête et pied, CRC-32 `sys1[:-8]` à `-0x08`).
+- `game1.yw` (`113 856` o = `0x1BCC0`) : nonce AES-128-CCM de `12` o à `0x00..0x0C` + `4` o nuls (`0x0C..0x10`)
+  + flux chiffré. Aucune clé propriétaire n'est incluse dans ce dépôt.
+- AES-128 vtable @ `0x008D723C` (`init=0x0084E834`, `encrypt=0x0084E8FC`, `decrypt=0x0084EBD4`,
+  wrappers `0x0031DCAC`/`0x0031DDA4`, S-box @ `0x008AD530`).
 
 Python 3.10+ stdlib uniquement.
 """
@@ -21,14 +23,40 @@ from __future__ import annotations
 import struct
 import zlib
 
-# Standard AES S-box (vérifiée à l'adresse 0x008AD530 dans work/code.bin YKW3)
+# Adresses vérifiées dans work/code.bin YKW3 (CTR-P-ALZP)
 AES_SBOX_ADDR = 0x008AD530
 AES_KEY_EXPAND_ADDR = 0x0084E888
 AES_ENCRYPT_BLOCK_ADDR = 0x0084E8FC
+AES_DECRYPT_BLOCK_ADDR = 0x0084EBD4
+AES_VTABLE_ADDR = 0x008D723C
+YWCIPHER_ODD_PRIMES_ADDR = 0x008A752E
+YWCIPHER_INIT_ADDR = 0x00777234
+YWCIPHER_DECRYPT_ADDR = 0x00213E64
+YWCIPHER_ENCRYPT_ADDR = 0x00213F00
 SAVE_MGR_PTR_ADDR = 0x009061C4
 SAVE_HEAD_STR_ADDR = 0x0052166C
 SAVE_GAME_FMT_ADDR = 0x0059A978
 
+ODD_PRIMES = (
+       3,    5,    7,   11,   13,   17,   19,   23,   29,   31,   37,   41,   43,   47,   53,   59,
+      61,   67,   71,   73,   79,   83,   89,   97,  101,  103,  107,  109,  113,  127,  131,  137,
+     139,  149,  151,  157,  163,  167,  173,  179,  181,  191,  193,  197,  199,  211,  223,  227,
+     229,  233,  239,  241,  251,  257,  263,  269,  271,  277,  281,  283,  293,  307,  311,  313,
+     317,  331,  337,  347,  349,  353,  359,  367,  373,  379,  383,  389,  397,  401,  409,  419,
+     421,  431,  433,  439,  443,  449,  457,  461,  463,  467,  479,  487,  491,  499,  503,  509,
+     521,  523,  541,  547,  557,  563,  569,  571,  577,  587,  593,  599,  601,  607,  613,  617,
+     619,  631,  641,  643,  647,  653,  659,  661,  673,  677,  683,  691,  701,  709,  719,  727,
+     733,  739,  743,  751,  757,  761,  769,  773,  787,  797,  809,  811,  821,  823,  827,  829,
+     839,  853,  857,  859,  863,  877,  881,  883,  887,  907,  911,  919,  929,  937,  941,  947,
+     953,  967,  971,  977,  983,  991,  997, 1009, 1013, 1019, 1021, 1031, 1033, 1039, 1049, 1051,
+    1061, 1063, 1069, 1087, 1091, 1093, 1097, 1103, 1109, 1117, 1123, 1129, 1151, 1153, 1163, 1171,
+    1181, 1187, 1193, 1201, 1213, 1217, 1223, 1229, 1231, 1237, 1249, 1259, 1277, 1279, 1283, 1289,
+    1291, 1297, 1301, 1303, 1307, 1319, 1321, 1327, 1361, 1367, 1373, 1381, 1399, 1409, 1423, 1427,
+    1429, 1433, 1439, 1447, 1451, 1453, 1459, 1471, 1481, 1483, 1487, 1489, 1493, 1499, 1511, 1523,
+    1531, 1543, 1549, 1553, 1559, 1567, 1571, 1579, 1583, 1597, 1601, 1607, 1609, 1613, 1619, 1621,
+)
+
+# Standard AES S-box (vérifiée à l'adresse 0x008AD530 dans work/code.bin YKW3)
 _SBOX = (
     0x63, 0x7C, 0x77, 0x7B, 0xF2, 0x6B, 0x6F, 0xC5, 0x30, 0x01, 0x67, 0x2B, 0xFE, 0xD7, 0xAB, 0x76,
     0xCA, 0x82, 0xC9, 0x7D, 0xFA, 0x59, 0x47, 0xF0, 0xAD, 0xD4, 0xA2, 0xAF, 0x9C, 0xA4, 0x72, 0xC0,
@@ -48,6 +76,61 @@ _SBOX = (
     0x8C, 0xA1, 0x89, 0x0D, 0xBF, 0xE6, 0x42, 0x68, 0x41, 0x99, 0x2D, 0x0F, 0xB0, 0x54, 0xBB, 0x16,
 )
 _RCON = (0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1B, 0x36)
+
+
+class YWCipher:
+    """Flux XOR symétrique `YWCipher` vérifié sur `head.yw` YKW3 (`CTR-P-ALZP`)."""
+
+    def __init__(self, seed: int, rounds: int = 0x1000) -> None:
+        st = [0x6C078966, 0xDD5254A5, 0xB9523B81, 0x03DF95B3]
+        if seed != 0:
+            s = seed & 0xFFFFFFFF
+            for i in range(3):
+                s ^= s >> 30
+                s = (s * 0x6C078965) & 0xFFFFFFFF
+                s = (s + 1 + i) & 0xFFFFFFFF
+                st[i] = s
+        tbl = list(range(0x100))
+        for _ in range(rounds):
+            x, y = st[0], st[3]
+            st[0], st[1], st[2] = st[1], st[2], st[3]
+            x ^= (x << 11) & 0xFFFFFFFF
+            x ^= x >> 8
+            y ^= y >> 19
+            st[3] = x ^ y
+            r = st[3] % 0x10000
+            a, b = r & 0xFF, (r >> 8) & 0xFF
+            if a != b:
+                ia, ib = tbl[a], tbl[b]
+                tbl[ia], tbl[ib] = tbl[ib], tbl[ia]
+        self.table = tbl
+
+    def apply(self, data: bytes) -> bytes:
+        out = bytearray(len(data))
+        step = 0
+        for i, byte in enumerate(data):
+            if (i & 0xFF) == 0:
+                step = ODD_PRIMES[self.table[(i >> 8) & 0xFF]]
+            out[i] = byte ^ self.table[(step * ((i & 0xFF) + 1)) & 0xFF]
+        return bytes(out)
+
+
+def decrypt_head_yw(buf: bytes) -> bytes:
+    """Vérifie le CRC-32 du corps chiffré de `head.yw` et le déchiffre via `YWCipher`."""
+    if len(buf) < 12:
+        raise ValueError("head.yw buffer too short (< 12 bytes)")
+    body = buf[:-8]
+    crc_exp, seed = struct.unpack_from("<II", buf, len(buf) - 8)
+    crc_got = crc32_ieee(body)
+    if crc_got != crc_exp:
+        raise ValueError(f"head.yw CRC-32 mismatch: 0x{crc_got:08X} != 0x{crc_exp:08X}")
+    return YWCipher(seed).apply(body)
+
+
+def encrypt_head_yw(plain: bytes, seed: int) -> bytes:
+    """Chiffre un corps `head.yw` via `YWCipher` et ajoute le pied `(crc32_enc, seed)`."""
+    body = YWCipher(seed).apply(plain)
+    return body + struct.pack("<II", crc32_ieee(body), seed & 0xFFFFFFFF)
 
 
 def _xtime(a: int) -> int:
@@ -75,7 +158,6 @@ def aes128_encrypt_block(block: bytes, round_keys: list[bytes]) -> bytes:
     s = [block[i] ^ round_keys[0][i] for i in range(16)]
     for r in range(1, 11):
         s = [_SBOX[b] for b in s]
-        # ShiftRows (column-major)
         s = [
             s[0], s[5], s[10], s[15],
             s[4], s[9], s[14], s[3],

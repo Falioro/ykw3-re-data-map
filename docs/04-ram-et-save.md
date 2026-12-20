@@ -22,7 +22,14 @@ Adresses enregistrées dans [`data/addresses.yml`](../data/addresses.yml) (secti
 | **`YWCipher` decrypt / encrypt** | **`0x00213E64` / `0x00213F00`** | Flux XOR indexé par `ODD_PRIMES` ; callers `0x00386068`, `0x003B4488`, `0x004B84A0` (pied `(crc32, seed)` via `0x001FE988`) |
 | Polynôme CRC-32 IEEE | `0x0075A7FC` | `0xEDB88320` (aussi `0x008A5DA0`, `0x008C742C`, `0x008CA904`) |
 
-## 2. Points ouverts (nécessitent une sauvegarde réelle)
+## 2. Mesures vérifiées sur une vraie sauvegarde Azahar (`CTR-P-ALZP`)
 
-- `[à confirmer]` Dérivation exacte de la clé/nonce AES-128-CCM pour `game1.yw` et liaison directe de `head.yw` vers `ywcipher_encrypt` (`0x00213F00`).
-- `[à confirmer]` Arbre complet des sections internes et offsets de champs (équipe 3×3, inventaire, Busters T, horloge, PRNG) dans `game1.yw`.
+| Fichier | Taille | Chiffrement | Structure vérifiée |
+|---|---|---|---|
+| **`head.yw`** | `420` o (`0x1A4`) | **`YWCipher`** (`ODD_PRIMES[256]` @ `0x008A752E`, `range(3)`, `0x1000` swaps) | Corps `412` o + pied `(crc32_enc, seed)` `8` o. Déchiffré **bit-à-bit** (`crc32_enc` valide, `330/412 = 80,1 %` de zéros) : en-tête `0xFFFE` (`0x00`), noms UTF-8 des 2 protagonistes à `0x20` et `0x38`, pied `0xFFFE` (`-0x04`). |
+| **`sys1.yw`** | `188` o (`0xBC`) | Non chiffré | En-tête `0xFFFE` (`0x00`), pied `0xFFFE` (`0xB0`) + CRC-32 `sys1[:-8]` (`0xB4`). |
+| **`game1.yw`** | `113 856` o (`0x1BCC0`) | Couche externe AES-128-CCM | Nonce de `12` o à `0x00..0x0C` + `4` o nuls (`0x0C..0x10`) + flux chiffré. |
+
+## 3. Points ouverts
+
+- `[à confirmer]` Dérivation exacte de la clé/nonce complète AES-128-CCM et arbre des sections internes (équipe 3×3, inventaire, Busters T, horloge, PRNG) dans `game1.yw`.

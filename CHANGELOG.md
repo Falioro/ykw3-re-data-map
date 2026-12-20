@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 — 2026-12-20 (Comparaison EN vs FR & déchiffrement `head.yw`)
+- `docs/21-differences-en-fr.md` (**✅**) : comparaison complète `CTR-P-ALZP` (`00040000001D6800`) vs `CTR-P-ALZF` (`00040000001D6900`) — `yw_a.fa` identique bit-à-bit (`SHA-256 24CF242E...`), `93` octets de diff dans `.code`, `3 032` assets localisés EN ↔ FR.
+- `tools/yw_save.py` & `docs/04-ram-et-save.md` : **`YWCipher` déchiffre `head.yw` bit-à-bit** (`420` o → `412` o, `0xFFFE`, noms UTF-8 des 2 protagonistes à `0x20` et `0x38`, `80,1 %` de zéros) ; structure `sys1.yw` (`188` o) et en-tête nonce AES-128-CCM de `game1.yw` (`113 856` o) relevés.
+- `docs/20-catalogue-boutiques-fusions.md` (**✅**) : lien vers [21-differences-en-fr.md](docs/21-differences-en-fr.md).
+- `tests/test_rng_capsule.py` : ajout `test_ywcipher_head_yw_roundtrip` et test réel optionnel `YKW3_HEAD_YW`.
+
 ## 0.7.0 — 2026-12-20 (Passe REA & Rizin : preuves statiques complémentaires)
 - `docs/00-conteneur.md` (**✅**) : portée linguistique EN-only prouvée (`yw_lg_en` @ `0x00105530`, `yw_sound_en.bcsar` @ `0x00105504`, SMDH `0x0C` EU+AU, `title[0]` *Sukiyaki*) + entropie REA `6.2047` (`ev_86b3c2b3...`).
 - `docs/01-romfs-arc0.md` : chargeur `ARC0` localisé (`0x00125DF0..0x001260BC`).

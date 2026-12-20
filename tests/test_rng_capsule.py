@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import os
 import unittest
+from pathlib import Path
 
 from tools import capsule, rng, yw_save
 
@@ -41,6 +43,23 @@ class TestRngSaveCapsule(unittest.TestCase):
         ct = yw_save.aes128_ctr_xor(msg, key, nonce)
         self.assertNotEqual(ct, msg)
         self.assertEqual(yw_save.aes128_ctr_xor(ct, key, nonce), msg)
+
+    def test_ywcipher_head_yw_roundtrip(self) -> None:
+        plain = b"\xfe\xff\x9c\x0c" + b"\x00" * 28 + b"Nate\x00\x00\x00\x00" + b"\x00" * 16 + b"\xff\xfe\x33\x0c"
+        enc = yw_save.encrypt_head_yw(plain, seed=0x5E8FD1F8)
+        self.assertEqual(len(enc), len(plain) + 8)
+        self.assertNotEqual(enc[:-8], plain)
+        self.assertEqual(yw_save.decrypt_head_yw(enc), plain)
+        # Tampered CRC must fail
+        with self.assertRaises(ValueError):
+            yw_save.decrypt_head_yw(bytes([enc[0] ^ 0xFF]) + enc[1:])
+
+    @unittest.skipUnless(os.environ.get("YKW3_HEAD_YW"), "YKW3_HEAD_YW not set")
+    def test_real_head_yw_decrypt(self) -> None:
+        buf = Path(os.environ["YKW3_HEAD_YW"]).read_bytes()
+        dec = yw_save.decrypt_head_yw(buf)
+        self.assertEqual(dec[:2], b"\xfe\xff")
+        self.assertEqual(dec[-4:-2], b"\xff\xfe")
 
     def test_capsule_weighted_roll(self) -> None:
         rows = [(101, 20), (102, 30), (103, 50)]
