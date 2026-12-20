@@ -2883,6 +2883,269 @@
           "exact_product": true
         }
       }
+    },
+    {
+      "file": "dictionary_config_0.03.23.cfg.bin",
+      "phase": 6,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/character/dictionary_config_0.03.23.cfg.bin",
+      "format": "t2b-32",
+      "size": 21360,
+      "nodes": 728,
+      "string_table_offset": "0x51e0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "DICTIONARY_PARAM": {
+          "count": 698,
+          "fields": 5,
+          "stride": 28,
+          "section_size": 19544,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "LEGEND_DATA_CONFIG": {
+          "count": 12,
+          "fields": 22,
+          "stride": 100,
+          "section_size": 1200,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "DICTIONARY_DISABLE_PARAM_DATA": {
+          "count": 8,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 96,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "another_shop.cfg.bin",
+      "phase": 6,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/shop/another_shop.cfg.bin",
+      "format": "t2b-32",
+      "size": 5904,
+      "nodes": 157,
+      "string_table_offset": "0x1390",
+      "string_table_size": 784,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "SHOP_ITEM": {
+          "count": 155,
+          "fields": 6,
+          "stride": 32,
+          "section_size": 4960,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "def_shoplist.cfg.bin",
+      "phase": 6,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/shop/def_shoplist.cfg.bin",
+      "format": "t2b-32",
+      "size": 1504,
+      "nodes": 86,
+      "string_table_offset": "0x570",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "SHOP_LIST_INFO": {
+          "count": 84,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 1344,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "purchase_campaign.cfg.bin",
+      "phase": 6,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/shop/purchase_campaign.cfg.bin",
+      "format": "t2b-32",
+      "size": 4704,
+      "nodes": 230,
+      "string_table_offset": "0x1160",
+      "string_table_size": 99,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "CAMPAIGN_ITEM": {
+          "count": 208,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 4160,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "CAMPAIGN_ITEM_COND": {
+          "count": 20,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 240,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "friendbook_config_0.03.30.cfg.bin",
+      "phase": 6,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/friendbook/friendbook_config_0.03.30.cfg.bin",
+      "format": "t2b-32",
+      "size": 9408,
+      "nodes": 383,
+      "string_table_offset": "0x1900",
+      "string_table_size": 2309,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "FRIENDBOOK_ADDRESS_INFO": {
+          "count": 75,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 900,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "FRIENDBOOK_HOBBY_INFO": {
+          "count": 71,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 852,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "FRIENDBOOK_JOB_INFO": {
+          "count": 65,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 780,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "FRIENDBOOK_DREAM_INFO": {
+          "count": 61,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 732,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "reward_config_0.01r.cfg.bin",
+      "phase": 6,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/sys/reward_config_0.01r.cfg.bin",
+      "format": "t2b-32",
+      "size": 16224,
+      "nodes": 525,
+      "string_table_offset": "0x3c90",
+      "string_table_size": 508,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "REWARD_INFO_DATA": {
+          "count": 463,
+          "fields": 6,
+          "stride": 32,
+          "section_size": 14816,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "REWARD_INFO": {
+          "count": 20,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 240,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "ecommerce_config_5.00.34.cfg.bin",
+      "phase": 6,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/ecommerce/ecommerce_config_5.00.34.cfg.bin",
+      "format": "t2b-32",
+      "size": 224,
+      "nodes": 3,
+      "string_table_offset": "0x60",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "ECOMMERCE_INFO": {
+          "count": 1,
+          "fields": 10,
+          "stride": 48,
+          "section_size": 48,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "friendbook_text_en.cfg.bin",
+      "phase": 6,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/friendbook_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 10320,
+      "nodes": 323,
+      "string_table_offset": "0x1940",
+      "string_table_size": 3730,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "TEXT_INFO": {
+          "count": 321,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 6420,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "creaturedictionarymenu_text_en.cfg.bin",
+      "phase": 6,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/menu/creaturedictionarymenu_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 2976,
+      "nodes": 39,
+      "string_table_offset": "0x310",
+      "string_table_size": 2077,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "TEXT_INFO": {
+          "count": 37,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 740,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
     }
   ]
 }
