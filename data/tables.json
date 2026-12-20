@@ -1,0 +1,821 @@
+{
+  "game": "Yo-kai Watch 3 (Europe)",
+  "product_code": "CTR-P-ALZP",
+  "title_id": "00040000001D6800",
+  "schema_version": 1,
+  "tables": [
+    {
+      "file": "chara_base_0.03.25.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/character/chara_base_0.03.25.cfg.bin",
+      "format": "t2b-32",
+      "size": 192160,
+      "nodes": 1822,
+      "string_table_offset": "0x2ed20",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "CHARA_BASE_YOKAI_INFO": {
+          "count": 951,
+          "fields": 31,
+          "stride": 140,
+          "section_size": 133140,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "CHARA_BASE_INFO": {
+          "count": 860,
+          "fields": 14,
+          "stride": 68,
+          "section_size": 58480,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "CHARA_BASE_PART": {
+          "count": 3,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 48,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "chara_param_0.03.25.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/character/chara_param_0.03.25.cfg.bin",
+      "format": "t2b-32",
+      "size": 213392,
+      "nodes": 1284,
+      "string_table_offset": "0x33db0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "CHARA_PARAM_INFO": {
+          "count": 1156,
+          "fields": 41,
+          "stride": 180,
+          "section_size": 208080,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "CHARA_EVOLVE_INFO": {
+          "count": 39,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 624,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "CHARA_RANDOM_ACT_INFO": {
+          "count": 31,
+          "fields": 9,
+          "stride": 44,
+          "section_size": 1364,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "CHARA_FRIEND_RATE_INFO": {
+          "count": 10,
+          "fields": 38,
+          "stride": 168,
+          "section_size": 1680,
+          "contiguous": true,
+          "exact_product": true
+        }
+      },
+      "invariants": [
+        {
+          "type": "tag_count_equal",
+          "tag": "CHARA_PARAM_INFO",
+          "other_file": "battle_chara_param_0.03.25.cfg.bin",
+          "other_tag": "BATTLE_CHARA_PARAM_INFO"
+        }
+      ]
+    },
+    {
+      "file": "battle_chara_param_0.03.25.cfg.bin",
+      "phase": 2,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/character/battle_chara_param_0.03.25.cfg.bin",
+      "format": "t2b-32",
+      "size": 89376,
+      "nodes": 1471,
+      "string_table_offset": "0x15c30",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "BATTLE_CHARA_PARAM_INFO": {
+          "count": 1156,
+          "fields": 10,
+          "stride": 48,
+          "section_size": 55488,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "BOSS_PARTS_INFO": {
+          "count": 311,
+          "fields": 24,
+          "stride": 108,
+          "section_size": 33588,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "legend_config_0.01.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/character/legend_config_0.01.cfg.bin",
+      "format": "t2b-32",
+      "size": 928,
+      "nodes": 10,
+      "string_table_offset": "0x310",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "LEGEND_DATA_CONFIG": {
+          "count": 8,
+          "fields": 20,
+          "stride": 92,
+          "section_size": 736,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "battle_config_0.03.08.cfg.bin",
+      "phase": 2,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/battle/battle_config_0.03.08.cfg.bin",
+      "format": "t2b-32",
+      "size": 33456,
+      "nodes": 961,
+      "string_table_offset": "0x55c0",
+      "string_table_size": 8917,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "BTL_CMD_COND_DATA": {
+          "count": 153,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 2448,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "BTL_DROP_TABLE_INFO": {
+          "count": 124,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 2480,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "BTL_PURIFY_EXP_INFO": {
+          "count": 120,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 2880,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "BTL_TURN_WAIT_TIME_INFO": {
+          "count": 94,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 2256,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "BTL_FIELD_EFF_INFO": {
+          "count": 48,
+          "fields": 20,
+          "stride": 92,
+          "section_size": 4416,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "battle_command_0.01x.cfg.bin",
+      "phase": 2,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/battle/battle_command_0.01x.cfg.bin",
+      "format": "t2b-32",
+      "size": 51456,
+      "nodes": 996,
+      "string_table_offset": "0xc750",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "BATTLE_COMMAND_INFO": {
+          "count": 669,
+          "fields": 12,
+          "stride": 56,
+          "section_size": 37464,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "BATTLE_COMMAND_STEFF_INFO": {
+          "count": 301,
+          "fields": 9,
+          "stride": 44,
+          "section_size": 13244,
+          "contiguous": true,
+          "exact_product": true
+        }
+      },
+      "invariants": [
+        {
+          "type": "tag_count_equal",
+          "tag": "BATTLE_COMMAND_INFO",
+          "other_file": "battle_command_link.cfg.bin",
+          "other_tag": "BATTLE_COMMAND_LINK_INFO"
+        }
+      ]
+    },
+    {
+      "file": "battle_command_link.cfg.bin",
+      "phase": 2,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/battle/battle_command_link.cfg.bin",
+      "format": "t2b-32",
+      "size": 10912,
+      "nodes": 671,
+      "string_table_offset": "0x2a00",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "BATTLE_COMMAND_LINK_INFO": {
+          "count": 669,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 10704,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "skill_config_0.03.34.cfg.bin",
+      "phase": 2,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/skill/skill_config_0.03.34.cfg.bin",
+      "format": "t2b-32",
+      "size": 163616,
+      "nodes": 2601,
+      "string_table_offset": "0x27cf0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "SKILL_CONFIG_INFO": {
+          "count": 2497,
+          "fields": 13,
+          "stride": 64,
+          "section_size": 159808,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "SKILL_TARGET_RANGE_INFO": {
+          "count": 74,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 1776,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "SKILL_GROWTH_INFO": {
+          "count": 9,
+          "fields": 30,
+          "stride": 136,
+          "section_size": 1224,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "chara_ability_5.00.40.cfg.bin",
+      "phase": 2,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/skill/chara_ability_5.00.40.cfg.bin",
+      "format": "t2b-32",
+      "size": 95328,
+      "nodes": 2383,
+      "string_table_offset": "0x172b0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "CHARA_ABILITY_CONFIG_INFO_EFF_DATA": {
+          "count": 520,
+          "fields": 20,
+          "stride": 92,
+          "section_size": 47840,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "CHARA_ABILITY_CONFIG_INFO": {
+          "count": 519,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 12456,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "CHARA_ABILITY_EFFECT_INFO": {
+          "count": 302,
+          "fields": 17,
+          "stride": 80,
+          "section_size": 24160,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "item_config_0.03.46.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/item/item_config_0.03.46.cfg.bin",
+      "format": "t2b-32",
+      "size": 208048,
+      "nodes": 5031,
+      "string_table_offset": "0x324d0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "ITEM_SOUL": {
+          "count": 707,
+          "fields": 17,
+          "stride": 80,
+          "section_size": 56560,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "ITEM_SOUL_REF_SOUL_SKILL": {
+          "count": 707,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 11312,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "ITEM_SOUL_SKILL": {
+          "count": 707,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 8484,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "ITEM_SOUL_SRC_CHARA": {
+          "count": 689,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 8268,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "ITEM_CONSUME": {
+          "count": 365,
+          "fields": 22,
+          "stride": 100,
+          "section_size": 36500,
+          "contiguous": true,
+          "exact_product": true
+        }
+      },
+      "invariants": [
+        {
+          "type": "tag_count_equal",
+          "tag": "ITEM_SOUL",
+          "other_tag": "ITEM_SOUL_SKILL"
+        },
+        {
+          "type": "tag_count_equal",
+          "tag": "ITEM_SOUL",
+          "other_tag": "ITEM_SOUL_REF_SOUL_SKILL"
+        }
+      ]
+    },
+    {
+      "file": "capsule_machine_config_0.02h.cfg.bin",
+      "phase": 1,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/capsule/capsule_machine_config_0.02h.cfg.bin",
+      "format": "t2b-32",
+      "size": 8448,
+      "nodes": 178,
+      "string_table_offset": "0x1ed0",
+      "string_table_size": 87,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "CPSL_MACHINE_INFO_DATA": {
+          "count": 147,
+          "fields": 10,
+          "stride": 48,
+          "section_size": 7056,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "CPSL_GET_AURA_DATA": {
+          "count": 6,
+          "fields": 3,
+          "stride": 20,
+          "section_size": 120,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "CPSL_ROULETTE_PATTERN_INFO": {
+          "count": 4,
+          "fields": 25,
+          "stride": 112,
+          "section_size": 448,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "CPSL_MACHINE_INFO": {
+          "count": 5,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 80,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "capsule_prize_config_0.02h.cfg.bin",
+      "phase": 1,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/capsule/capsule_prize_config_0.02h.cfg.bin",
+      "format": "t2b-32",
+      "size": 104016,
+      "nodes": 3563,
+      "string_table_offset": "0x19390",
+      "string_table_size": 82,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "CPSL_PRIZE_TABLE_INFO_DATA": {
+          "count": 2271,
+          "fields": 6,
+          "stride": 32,
+          "section_size": 72672,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "CPSL_PRIZE_INFO": {
+          "count": 449,
+          "fields": 10,
+          "stride": 48,
+          "section_size": 21552,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "CPSL_LOT_RANK_RATE_INFO_DATA": {
+          "count": 15,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 240,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "avatar_config_0.07.10.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/avatar/avatar_config_0.07.10.cfg.bin",
+      "format": "t2b-32",
+      "size": 5312,
+      "nodes": 221,
+      "string_table_offset": "0x1350",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "AVATAR_PARTS_DATA": {
+          "count": 146,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 3504,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "AVATAR_COLOR_DATA": {
+          "count": 32,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 768,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "AVATAR_PARTS_TYPE": {
+          "count": 11,
+          "fields": 5,
+          "stride": 28,
+          "section_size": 308,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "aura_config_0.03.19.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/aura/aura_config_0.03.19.cfg.bin",
+      "format": "t2b-32",
+      "size": 6368,
+      "nodes": 99,
+      "string_table_offset": "0x1870",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "AURA_INFO": {
+          "count": 97,
+          "fields": 13,
+          "stride": 64,
+          "section_size": 6208,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "hackslash_boss_config_5.01.05.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/hackslash/hackslash_boss_config_5.01.05.cfg.bin",
+      "format": "t2b-32",
+      "size": 8368,
+      "nodes": 529,
+      "string_table_offset": "0x1b40",
+      "string_table_size": 797,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "BOSS_PHASE_INFO_PAHSE": {
+          "count": 81,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 1296,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "BOSS_DIRECTION_INFO_DATA": {
+          "count": 51,
+          "fields": 4,
+          "stride": 24,
+          "section_size": 1224,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "BOSS_DIRECTION_INFO": {
+          "count": 50,
+          "fields": 1,
+          "stride": 12,
+          "section_size": 600,
+          "contiguous": false,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "mission_5.00.33.cfg.bin",
+      "phase": 4,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/hackslash/mission/mission_5.00.33.cfg.bin",
+      "format": "t2b-32",
+      "size": 16112,
+      "nodes": 135,
+      "string_table_offset": "0x2ff0",
+      "string_table_size": 3310,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "MISSION_CONFIG_INFO": {
+          "count": 97,
+          "fields": 26,
+          "stride": 116,
+          "section_size": 11252,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "INFINITE_ORDER_ITEM": {
+          "count": 14,
+          "fields": 2,
+          "stride": 16,
+          "section_size": 224,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "MISSION_RUINS_INFO": {
+          "count": 14,
+          "fields": 10,
+          "stride": 48,
+          "section_size": 672,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "quest_config_0.03.09.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/quest/quest_config_0.03.09.cfg.bin",
+      "format": "t2b-32",
+      "size": 103984,
+      "nodes": 2477,
+      "string_table_offset": "0x14f50",
+      "string_table_size": 17584,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "QUEST_PHASE": {
+          "count": 952,
+          "fields": 10,
+          "stride": 48,
+          "section_size": 45696,
+          "contiguous": true,
+          "exact_product": true
+        },
+        "QUEST_CONFIG": {
+          "count": 141,
+          "fields": 17,
+          "stride": 80,
+          "section_size": 11280,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "map_config.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/map/map_config.cfg.bin",
+      "format": "t2b-32",
+      "size": 51232,
+      "nodes": 797,
+      "string_table_offset": "0xae10",
+      "string_table_size": 6569,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "MAP_INFO": {
+          "count": 795,
+          "fields": 12,
+          "stride": 56,
+          "section_size": 44520,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "combine_config_0.03.43.cfg.bin",
+      "phase": 3,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/shop/combine_config_0.03.43.cfg.bin",
+      "format": "t2b-32",
+      "size": 4608,
+      "nodes": 113,
+      "string_table_offset": "0x1180",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 4,
+      "tags": {
+        "COMBINE_INFO": {
+          "count": 111,
+          "fields": 8,
+          "stride": 40,
+          "section_size": 4440,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "weather_schedule_0.01.cfg.bin",
+      "phase": 5,
+      "archive": "yw_a.fa",
+      "archive_path": "data/res/weather/weather_schedule_0.01.cfg.bin",
+      "format": "t2b-32",
+      "size": 9536,
+      "nodes": 105,
+      "string_table_offset": "0x23c0",
+      "string_table_size": 0,
+      "encoding": "cp932",
+      "node_walk_gap_bytes": 0,
+      "tags": {
+        "WEATHER_SCHEDULE_INFO_DATA": {
+          "count": 72,
+          "fields": 27,
+          "stride": 120,
+          "section_size": 8640,
+          "contiguous": false,
+          "exact_product": true
+        },
+        "WEATHER_REGION_INFO": {
+          "count": 5,
+          "fields": 8,
+          "stride": 40,
+          "section_size": 200,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "chara_text_en.cfg.bin",
+      "phase": 6,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/chara_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 89904,
+      "nodes": 1163,
+      "string_table_offset": "0x13420",
+      "string_table_size": 10853,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "NOUN_INFO": {
+          "count": 1159,
+          "fields": 14,
+          "stride": 68,
+          "section_size": 78812,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "skill_text_en.cfg.bin",
+      "phase": 6,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/skill_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 148640,
+      "nodes": 1848,
+      "string_table_offset": "0x1ea10",
+      "string_table_size": 23020,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 8,
+      "tags": {
+        "NOUN_INFO": {
+          "count": 1844,
+          "fields": 14,
+          "stride": 68,
+          "section_size": 125392,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    },
+    {
+      "file": "item_text_en.cfg.bin",
+      "phase": 6,
+      "archive": "yw_lg_en.fa",
+      "archive_path": "data/res/text/item_text_en.cfg.bin",
+      "format": "t2b-32",
+      "size": 236192,
+      "nodes": 2975,
+      "string_table_offset": "0x24760",
+      "string_table_size": 86683,
+      "encoding": "utf-8",
+      "node_walk_gap_bytes": 12,
+      "tags": {
+        "NOUN_INFO": {
+          "count": 1872,
+          "fields": 14,
+          "stride": 68,
+          "section_size": 127296,
+          "contiguous": true,
+          "exact_product": true
+        }
+      }
+    }
+  ]
+}

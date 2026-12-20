@@ -1,0 +1,85 @@
+# Carnet d'adresses vérifiées — Yo-kai Watch 3 (Europe)
+# Product Code: CTR-P-ALZP | Title ID: 00040000001D6800
+# Base .code (ARM32 LE) : 0x00100000 (taille décompressée 0x00828000 = 8 552 448 o)
+# Toutes les adresses ci-dessous sont vérifiées sur work/code.bin YKW3 (zéro adresse importée de YKW1/YKW2).
+
+segments:
+  text: { start: 0x00100000, size: 0x00792730, pages_size: 0x00793000 }
+  ro:   { start: 0x00893000, size: 0x0006AC60, pages_size: 0x0006B000 }
+  data: { start: 0x008FE000, size: 0x00029250, pages_size: 0x0002A000 }
+  bss:  { start: 0x00927250, size: 0x0005200C }
+
+crt0:
+  entry:
+    addr: 0x00100000
+    proof: "Rizin pd @ 0x00100000 : bl 0x100024 ; ldr r0,=0x00927250 ; ldr r1,=0x0097925C (diff=0x5200C == ExHeader.bss_size)"
+  bss_init:
+    addr: 0x00100024
+    proof: "Rizin pd @ 0x00100024 : lit pool 0x00100040=0x00927250, 0x00100044=0x0097925C"
+  sdmyw3_sys_ro:
+    addr: 0x008A77A7
+    proof: "Rizin ps @ 0x008A77A7 (offset fichier 0x7A77A7) : 'sdmyw3:/yw3_sys'"
+
+prng:
+  lcg_next:
+    addr: 0x0017DEE0
+    proof: "Rizin pd @ 0x0017DEE0 : mla r2, r0, r3(0x0019660D), r2(0x3C6EF35F); str r2, [r1]; lsr r0, r2, #16"
+  lcg_state_ptr:
+    addr: 0x00912D74
+    proof: "Lit pool @ 0x0017DF00 -> 0x00912D74 (.data)"
+  xs128_global_next_u32:
+    addr: 0x00123240
+    proof: "Rizin pd @ 0x00123240 : shifts 11, 8, 19 sur 4x uint32 @ 0x00930CF4"
+  xs128_global_float_scaled:
+    addr: 0x00143258
+    proof: "Rizin pd @ 0x00143258 : (u24) * 0x33800001 (@0x001432A8) * s0"
+  xs128_global_float_range:
+    addr: 0x001B4704
+    proof: "Rizin pd @ 0x001B4704 : Xorshift128 -> [s0, s1]"
+  xs128_global_state_ptr:
+    addr: 0x00930CF4
+    proof: "Lit pool @ 0x00123288, 0x001432A4, 0x001B4768 -> 0x00930CF4 (.bss)"
+  xs128_inst_seed:
+    addr: 0x00758D28
+    proof: "Rizin pd @ 0x00758D28 : s[i] = (s[i-1] ^ (s[i-1]>>30)) * 0x6C078965 + i (i=1..4)"
+  xs128_inst_next_u32:
+    addr: 0x00758D7C
+    proof: "Rizin pd @ 0x00758D7C : shifts 11, 8, 19 sur [r0..r0+0x0C]"
+  xs128_inst_float_range:
+    addr: 0x00779C20
+    proof: "Rizin pd @ 0x00779C20 : Xorshift128 instance -> [s0, s1]"
+  mt19937_init:
+    addr: 0x002B1AA0
+    proof: "Rizin pd @ 0x002B1AA0 : twist 0x9908B0DF (@0x2B1B64), mult 0x10DCD (@0x2B1B68), fallback 0x1105 (@0x2B1B6C), n=0x270(624)"
+
+save_and_crypto:
+  head_yw_str:
+    addr: 0x0052166C
+    proof: "Chaîne ASCII 'head.yw' (réf @ 0x00521548)"
+  sdmyw3_conv_str:
+    addr: 0x0059A064
+    proof: "Chaîne ASCII 'sdmyw3:/yw_conv' à côté de 'head.yw' (@0x0059A078)"
+  game_yw_fmt:
+    addr: 0x0059A978
+    proof: "Chaîne ASCII '%s_game%d.yw' (réfs @ 0x0059A05C, 0x0074B100)"
+  save_game_manager:
+    addr: 0x0059A088
+    proof: "Rizin pd @ 0x0059A088 : charge singleton @ 0x009061C4"
+  save_mgr_ptr:
+    addr: 0x009061C4
+    proof: "Lit pool @ 0x0059A1DC -> 0x009061C4 (.data)"
+  aes_sbox_ro:
+    addr: 0x008AD530
+    proof: "S-box AES standard 63 7c 77 7b... (réfs @ 0x0084E8F8, 0x0084EF04)"
+  aes_sbox_ro_alt:
+    addr: 0x008B4048
+    proof: "Seconde occurrence S-box AES dans .ro"
+  aes128_key_expand:
+    addr: 0x0084E888
+    proof: "Rizin pd @ 0x0084E888..0x0084E8F4 : boucle 44 mots (0x2C) avec S-box 0x008AD530"
+  aes128_encrypt_block:
+    addr: 0x0084E8FC
+    proof: "Rizin pd @ 0x0084E8FC : 10 rondes (mov r3, #0xA; add sl, r0, #0xA0)"
+  crc32_poly_const:
+    addr: 0x0075A7FC
+    proof: "Constante CRC-32 IEEE 0xEDB88320 (autres occurrences 0x008A5DA0, 0x008C742C, 0x008CA904)"
