@@ -1,7 +1,7 @@
 # ykw3-re-data-map
 
 [![Tests](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml/badge.svg)](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml)
-[![Release v0.6.0](https://img.shields.io/badge/release-v0.6.0-blue.svg)](CHANGELOG.md)
+[![Release v0.7.0](https://img.shields.io/badge/release-v0.7.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
 
@@ -33,18 +33,18 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 
 | # | Page | Système | Statut |
 |---|---|---|---|
-| 00 | [Conteneur](docs/00-conteneur.md) | NCSD / NCCH / ExHeader / ExeFS / `.code` LZSS (`0x828000` o, SHA-256 vérifié vs `ctrtool`) | 🟡 |
+| 00 | [Conteneur](docs/00-conteneur.md) | NCSD / NCCH / ExHeader / ExeFS / `.code` LZSS (`0x828000` o, EN-only `yw_lg_en`, SMDH EU+AU `0x0C`) | ✅ |
 | 01 | [RomFS & ARC0](docs/01-romfs-arc0.md) | IVFC L3, `yw_a.fa` (`53 128` fichiers), `yw_lg_en.fa` (`9 010` fichiers), L5CC, CRC32 100 % | 🟡 |
 | 02 | [CfgBin](docs/02-cfgbin.md) | Format `.cfg.bin` T2b-32 (drapeau CP932/UTF-8 `buf[-0x0A]`, `14 827` fichiers scannés, `0` erreur) | ✅ |
 | 03 | [Tables](docs/03-tables.md) | `98` tables `.cfg.bin` validées dans `data/tables.json` (`count × stride == section_size`) | ✅ |
-| 04 | [RAM & Sauvegarde](docs/04-ram-et-save.md) | `head.yw` (`0x0052166C`), `%s_game%d.yw` (`0x0059A978`), singleton `0x009061C4`, AES-128 (`0x0084E888`/`0x0084E8FC`), CRC-32 | 🟡 |
+| 04 | [RAM & Sauvegarde](docs/04-ram-et-save.md) | `head.yw` (`0x0052166C`), `%s_game%d.yw` (`0x0059A978`), `YWCipher` (`0x008A752E`/`0x00777234`/`0x00213E64`/`0x00213F00`), vtable AES-128 `0x008D723C` | 🟡 |
 | 05 | [Scripts `XQ32` & `XPCK`](docs/05-xq-et-conteneurs.md) | `XQ32` (`4 679` `.xq` : `func=24`, `jump=12`, `instr=12`, `arg=8`) & `XPCK` (`1 670` `.pck`, `17 295` `.xc`) | ✅ |
 | 06 | [Grille de combat 3×3](docs/06-combat-grille-3x3.md) | Grille 3×3, `SKILL_TARGET_RANGE_INFO` (`74×24`), pièges `BTL_FIELD_EFF_INFO` (`48×92`), `BATTLE_COMMAND` (`669 == 669`), Blaster `.xq` | 🟡 |
 | 07 | [Formules de combat & IA](docs/07-combat-formules-et-ia.md) | `110/227` hashes `battle_variable_config` dans `.text` (`0x0066F6C4`, `0x00675490`, `0x0068FC40`, `0x006906B0`, `0x00691CE0`, `0x006ADDF0`), IA (`107`), règles officielles (`134`) | 🟡 |
 | 08 | [Aléa (PRNG)](docs/08-rng.md) | LCG (`0x0017DEE0` / `0x00912D74`), Xorshift128 global (`0x00123240` / `0x00930CF4`), instance (`0x00758D28`/`0x00758D7C`), MT19937 (`0x002B1AA0`) | 🟡 |
 | 09 | [Stats, EXP & Âmes](docs/09-stats-exp-et-ames.md) | `CHARA_BASE` (`951`), `CHARA_PARAM` (`1 156`), évolutions (`39`), fusions (`111`), Gemmes d'Âme (`707`), Cercles (`30`) | 🟡 |
 | 10 | [Recrutement & Originyan](docs/10-recrutement-et-originyan.md) | `CHARA_FRIEND_RATE_INFO` (`10`), Blaster, consommables/parfums (`365`), Mon Nyan (`avatar_*`), Auras (`97`), Médailles Rêve (`187`) | 🟡 |
-| 11 | [Bingo-kai & Légendaires](docs/11-bingo-kai-et-legendaires.md) | `legend_config` (`8`), `capsule_machine_config` (`5` machines, `147` entrées), `capsule_prize_config` (`270` tables, `2 271` lignes, `449` lots) | 🟡 |
+| 11 | [Bingo-kai & Légendaires](docs/11-bingo-kai-et-legendaires.md) | `legend_config` (`8`), `5` machines (`72` Granval + `72` BBQ + `3` spéciaux), `field[4..7]` → `270` pools | ✅ |
 | 12 | [Busters T : donjons](docs/12-busters-t-donjons.md) | `97` missions, `14` ruines, `48` donjons, `504` objets, `107` pièges, `223/255` hashes `hackslash_variable_config` dans `.text` (`0x00446000..0x004FD7FF`) | 🟡 |
 | 13 | [Busters T : progression](docs/13-busters-t-progression.md) | `45` armes/boucliers BT (`ITEM_HACKSLASH_EQUIPMENT`), `59` objets BT, Clu-T-facts (`thunt_menu`), `820` commandes, `1 403` techniques, `348` talents | ✅ |
 | 14 | [Protagonistes, Météo & Nuits](docs/14-protagonistes-horloge-meteo.md) | Nathan/Ariane (`phs/*`), `weather_schedule` (`72`), `weather_forecast` (`91`), Terreur (`262` fichiers), Nuit Zombie (`468` fichiers) | 🟡 |

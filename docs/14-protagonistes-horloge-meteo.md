@@ -5,8 +5,11 @@ Adresses vérifiées : [`data/addresses.yml`](../data/addresses.yml) (section `w
 
 ## 1. Doubles protagonistes (Porteurs de montre)
 
-- Scénarisation par chapitre : `data/res/phs/c01..c98/*_trigger_0.01.cfg.bin` (`16` fichiers) et `seq/phs/` (`20` scripts `.xq`).
-- `[à confirmer]` Chapitre exact de fusion des inventaires Nathan (BBQ) / Ariane (Granval) dans la logique `.xq`.
+- Scénarisation par chapitre dans `data/res/phs/` (`16` fichiers `*_trigger_0.01.cfg.bin`) et `seq/phs/` (`20` scripts `.xq`) :
+  - `c01` : début unifié.
+  - **`c02a`/`c02b`, `c03a`/`c03b`, `c04a`/`c04b`, `c05a`/`c05b`** : 4 chapitres séparés (`a`/`b` : Nathan BBQ / Ariane Granval).
+  - **`c06` → `c11`, `c98`** : branche unifiée à partir du **chapitre 6**.
+- `[à confirmer]` Conditions exactes de bascule/fusion des inventaires côté bytecode `.xq` au chapitre 6.
 
 ## 2. Météo (`weather_*`)
 

@@ -54,6 +54,14 @@ Taille : `4 294 967 296` o (`0x100000000` o) — SHA-256 : `A886B1133D387DCDA400
   - `0x00100000` : `bl 0x100024` (CRT0 BSS init : `0x0097925C - 0x00927250 == 0x5200C == ExHeader.bss_size`).
   - `0x008A77A7` (offset fichier `0x7A77A7`) : `"sdmyw3:/yw3_sys"`.
 
-## 4. Points ouverts
+## 4. Portée linguistique prouvée (`CTR-P-ALZP`)
 
-- `[à confirmer]` Portée linguistique exacte de `CTR-P-ALZP` (le nom No-Intro cite `(En,Fr,De,Es,It)`, alors que la RomFS ne contient que `yw_lg_en.fa` et `yw_sound_en.bcsar`).
+- Chaînes codées en dur dans `work/code.bin` (aucune référence à `yw_lg_fr`, `de`, `es` ni `it`) :
+  - `0x00105504` : `"snd/product/yw_sound_en.bcsar"`
+  - `0x00105530` : `"yw_lg_en"`
+  - `0x00105540` : `"rom:/yw_a.fa"`
+- En-tête **SMDH** (`ctrtool_out/exefs/icon.bin`, `14 016` o) :
+  - `region_lockout @0x2018` = `0x0000000C` (`0x04 | 0x08` = **Europe + Australie**).
+  - `title[0]` = `'妖怪ウォッチ３スキヤキ'` (base de code *Yo-kai Watch 3 Sukiyaki*), `title[1..5,8..10]` = `'Yo-kai Watch 3'`.
+- **Conclusion vérifiée** : `CTR-P-ALZP` est le SKU européen **en anglais uniquement** (la mention `(En,Fr,De,Es,It)` provient de la nomenclature d'archivage No-Intro, pas du contenu interne de ce `.3ds`).
+- Preuve d'entropie REA (`inspect_byte_entropy`, Evidence ID `ev_86b3c2b36c9df94453a26fdf3a02284c448b5dabbb6bd840184eeb4978dd054e`) : entropie globale de `code.bin` = `6.2047` (code ARM32 non chiffré, plage basse entropie `0x7FE000..0x806000`).

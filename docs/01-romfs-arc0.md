@@ -41,6 +41,7 @@ Intégrité : `1` dossier sentinelle (`0xFFFFFFFF`), `8 032` dossiers + `53 128`
 
 Intégrité : `1` dossier sentinelle, `4 828` dossiers + `9 010` fichiers vérifiés à **100 % CRC-32 IEEE**, `0` doublon.
 
-## 3. Points ouverts
+## 3. Chargeur `.code` & points ouverts
 
+- Chargeur `ARC0` localisé à **`0x00125DF0..0x001260BC`** (lit l'en-tête de `0x48` o, vérifie le magic `ARC0` via `0x00905F3C → 0x00814990`, et initialise deux champs `uint16` consécutifs à `+0x18` / `+0x1A` par `strh`).
 - `[à confirmer]` Signification exacte des 16 bits hauts de `ARC0+0x18` (`0x1F601F61` dans `yw_a.fa` où `0x1F60 = 8 032 = len(dir_hashes)//4` et `0x1F61 = 8 033 = dir_count` ; `0x12DC12DD` dans `yw_lg_en.fa`).

@@ -83,6 +83,39 @@ save_and_crypto:
   crc32_poly_const:
     addr: 0x0075A7FC
     proof: "Constante CRC-32 IEEE 0xEDB88320 (autres occurrences 0x008A5DA0, 0x008C742C, 0x008CA904)"
+  ywcipher_odd_primes:
+    addr: 0x008A752E
+    proof: "Table 256 nombres premiers impairs u16 (3..1621, suivie de 0xFFFF), refs 0x00213EFC & 0x00213F98"
+  ywcipher_init:
+    addr: 0x00777234
+    proof: "Rizin pd @ 0x00777234 : seed=0 -> Xorshift128 0x00123240, init sbox 0..255 + 0x10000 permutations"
+  ywcipher_decrypt:
+    addr: 0x00213E64
+    proof: "Rizin pd @ 0x00213E64..0x00213EF8 : flux XOR indexe par ODD_PRIMES @ 0x008A752E"
+  ywcipher_encrypt:
+    addr: 0x00213F00
+    proof: "Rizin pd @ 0x00213F00..0x00213F94 : callers 0x00386068, 0x003B4488, 0x004B84A0 (paires avec CRC-32 0x001FE988)"
+  aes128_vtable:
+    addr: 0x008D723C
+    proof: "Vtable AES-128 : reset=0x00888388, init=0x0084E834, encrypt=0x0084E8FC, decrypt=0x0084EBD4"
+  aes128_decrypt_block:
+    addr: 0x0084EBD4
+    proof: "Entree decrypt_block dans vtable AES-128 @ 0x008D723C"
+  aes128_wrap_encrypt:
+    addr: 0x0031DCAC
+    proof: "Rizin pd @ 0x0031DCAC..0x0031DD98 : boucle blocs 16 o appelant 0x0084E8FC (erreur 0xE0E14826)"
+  aes128_wrap_decrypt:
+    addr: 0x0031DDA4
+    proof: "Wrapper Symetrique AES-128 utilisant vtable 0x008D723C"
+  arc0_loader:
+    addr: 0x00125DF0
+    proof: "Rizin pd @ 0x00125DF0..0x001260BC : lit en-tete 0x48 o, verifie magic ARC0 via 0x00905F3C -> 0x00814990"
+  hardcoded_lang_yw_lg_en:
+    addr: 0x00105530
+    proof: "Chaine codee en dur 'yw_lg_en' (aucune reference yw_lg_fr/de/es/it dans .code)"
+  hardcoded_sound_en:
+    addr: 0x00105504
+    proof: "Chaine codee en dur 'snd/product/yw_sound_en.bcsar'"
 
 battle_3x3:
   btl_var_get_float:

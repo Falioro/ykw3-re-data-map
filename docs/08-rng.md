@@ -33,4 +33,5 @@ Adresses : [`data/addresses.yml`](../data/addresses.yml) (section `prng`).
 
 - `data/res/capsule/capsule_machine_config_0.02h.cfg.bin` (`8 448` o, `178` nœuds) : `CPSL_MACHINE_INFO` (`5×16=80`), `CPSL_MACHINE_INFO_DATA` (`147×48=7 056`), `CPSL_GET_AURA_DATA` (`6×20=120`), `CPSL_ROULETTE_PATTERN_INFO` (`4×112=448`).
 - `data/res/capsule/capsule_prize_config_0.02h.cfg.bin` (`104 016` o, `3 563` nœuds) : `CPSL_PRIZE_TABLE_INFO` (`270×12=3 240`), `CPSL_PRIZE_TABLE_INFO_DATA` (`2 271×32=72 672`), `CPSL_PRIZE_INFO` (`449×48=21 552`), `CPSL_LOT_RANK_RATE_INFO_DATA` (`15×16=240`).
+- Appels `BL` recensés dans `.text` : `lcg_next` (`4` sites : `0x164094`, `0x17455C`, `0x7A642C`, `0x7A6DB4`), `xs128_global_next` (`12+` sites dont `ywcipher_init` @ `0x00777234`), `xs128_inst_next` (`7` sites : `0x2F67D0`, `0x2F6B14`, `0x30DE88`, `0x316ABC`, `0x33659C`, `0x336AF0`, `0x342E1C`), `btl_rand_range` (`89` sites).
 - `[à confirmer]` Correspondance exacte de chaque appel PRNG (LCG vs Xorshift128 vs MT19937) lors du tirage Crank-a-kai et de la réinitialisation quotidienne (nécessite trace dynamique Azahar).
