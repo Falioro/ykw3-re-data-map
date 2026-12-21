@@ -7,6 +7,8 @@
 
 [Français](README.fr.md) | [English](README.md) | [Changelog](CHANGELOG.md) | [Contributing](CONTRIBUTING.md) | [License](LICENSE)
 
+> **Yo-kai Watch 3DS RE Ecosystem:** [YKW1 Data Map](https://github.com/Falioro/ykw-re-data-map) · [YKW2 Psychic Specters Data Map](https://github.com/Falioro/Yo-kai-Watch-2-Psychic-Specters-data-map) · **[YKW3 Data Map](https://github.com/Falioro/ykw3-re-data-map)** · [YKW1 Kaizo Mod](https://github.com/Falioro/ykw-kaizo)
+
 Technical reverse-engineering data map of **Yo-kai Watch 3** (Nintendo 3DS,
 Europe): NCSD/NCCH/ExeFS/RomFS containers, `ARC0` archives, `.cfg.bin` T2b
 tables, `XQ32`/`XPCK` files, PRNGs, AES-128 save crypto, 3×3 battle engine,
