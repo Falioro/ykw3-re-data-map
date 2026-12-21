@@ -1,7 +1,7 @@
 # ykw3-re-data-map
 
 [![Tests](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml/badge.svg)](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml)
-[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](CHANGELOG.md)
+[![Release v1.1.0](https://img.shields.io/badge/release-v1.1.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
 
@@ -75,6 +75,7 @@ this repository (see [LEGAL.md](LEGAL.md)).
 | `tools/rng.py` | Bit-exact `Lcg` (`0x0017DEE0`), `Xorshift128` (`0x00123240`/`0x00758D7C`), and `Mt19937` (`0x002B1AA0`) |
 | `tools/yw_save.py` | Bit-exact **`YWCipher`** (`head.yw`), pure-stdlib **AES-128-CCM** (`game1.yw` key derivation + decrypt + `0xFFFE` section parser), and CRC-32 IEEE |
 | `tools/capsule.py` | Inspect Crank-a-kai machines, prize tables, rank rates, and deterministic weighted draws |
+| `tools/crank_predict.py` | CLI Crank-a-kai predictor (74 BBQ + Springdale coins, `Xorshift128` `0x00518700`, `from-save` support) |
 | `tools/battle_calc.py` | 3×3 battle damage/accuracy modifier helpers and `BTL_TURN_WAIT_TIME_INFO` / `BTL_FIELD_EFF_INFO` / `VALUE_INFO` parsers |
 | `tools/yokai.py` | Summarize Yo-kai base/param, evolutions, friend rates, legendaries, circles, and auras |
 | `tools/busters_t.py` | Summarize Busters T missions (`97`), ruins (`14`), dungeons (`48`), traps, bosses, gear, and variables |

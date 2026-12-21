@@ -102,3 +102,33 @@ class AzaharGdbClient:
         lcg = self.read_u32(YKW3_LCG_STATE_ADDR)
         xs = struct.unpack("<4I", self.read_memory(YKW3_XS128_GLOBAL_STATE_ADDR, 16))
         return {"lcg_state": lcg, "xorshift128_state": xs}
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    import json
+
+    p = argparse.ArgumentParser(description="Client TCP GDB RSP pour Azahar (-g 24689) — Yo-kai Watch 3")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=24689)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("read-prng", help="Lit l'état live LCG (0x00912D74) et Xorshift128 (0x00930CF4)")
+    p_mem = sub.add_parser("read-mem", help="Lit une plage mémoire hexadécimale")
+    p_mem.add_argument("address", type=lambda s: int(s, 0))
+    p_mem.add_argument("size", type=lambda s: int(s, 0))
+    args = p.parse_args(argv)
+
+    with AzaharGdbClient(args.host, args.port) as client:
+        if args.cmd == "read-prng":
+            data = client.read_global_rng()
+            print(json.dumps(data, indent=2))
+            return 0
+        if args.cmd == "read-mem":
+            raw = client.read_memory(args.address, args.size)
+            print(raw.hex(" "))
+            return 0
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

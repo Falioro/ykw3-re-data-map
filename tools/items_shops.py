@@ -5,6 +5,8 @@ Python 3.10+ stdlib uniquement.
 
 from __future__ import annotations
 
+import argparse
+import json
 import zlib
 from pathlib import Path
 from typing import Any
@@ -50,3 +52,27 @@ def summarize_items_and_shops(
 def list_shop_files(extracted_dir: Path) -> list[Path]:
     """Liste tous les fichiers `shop_shp*.cfg.bin` présents dans un dump extrait."""
     return sorted((extracted_dir / "data/res/shop").glob("shop_shp*.cfg.bin"))
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description="Inspecteur objets, fusions & boutiques Yo-kai Watch 3")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    p_sum = sub.add_parser("summary", help="Résume les effectifs objets/fusions/boutiques/médaillier")
+    p_sum.add_argument("--dir", required=True, type=Path)
+    args = p.parse_args(argv)
+    if args.cmd == "summary":
+        d = args.dir
+        res = summarize_items_and_shops(
+            item_buf=(d / "data/res/item/item_config_0.03.46.cfg.bin").read_bytes(),
+            combine_buf=(d / "data/res/shop/combine_config_0.03.43.cfg.bin").read_bytes(),
+            shoplist_buf=(d / "data/res/shop/def_shoplist.cfg.bin").read_bytes(),
+            another_shop_buf=(d / "data/res/shop/another_shop.cfg.bin").read_bytes(),
+            dictionary_buf=(d / "data/res/character/dictionary_config_0.03.23.cfg.bin").read_bytes(),
+        )
+        print(json.dumps(res, indent=2))
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

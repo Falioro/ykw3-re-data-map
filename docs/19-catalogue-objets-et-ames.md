@@ -14,3 +14,10 @@ Source unique : `data/res/item/item_config_0.03.46.cfg.bin` (`208 048` o, `5 031
 | Armes & boucliers Busters T | `ITEM_HACKSLASH_EQUIPMENT` | `45` | `100` | `4 500` |
 | Trésors cachés | `ITEM_HIDDEN_TREASURE` | `4` | `80` | `320` |
 | **Total exact** | — | **`1 872`** | — | **`== item_text_en NOUN_INFO`** |
+
+## Génération locale
+
+```powershell
+python tools/items_shops.py summary --dir C:\chemin\vers\extracted
+python tools/validate.py --dir C:\chemin\vers\extracted --lang fr --strict
+```

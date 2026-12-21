@@ -17,3 +17,17 @@ Conformément à [LEGAL.md](../LEGAL.md), ce dépôt ne redistribue aucune table
 | Noms techniques EN | `skill_text_en.cfg.bin` | `NOUN_INFO` | `1 844` | `68` | `125 392` |
 | Talents (normaux) | `chara_ability_5.00.40.cfg.bin` | `CHARA_ABILITY_CONFIG_INFO` | `519` | `24` | `12 456` |
 | Talents (Busters T) | `hackslash_chara_ability_0.01t.cfg.bin` | `CHARA_ABILITY_CONFIG_INFO` | `348` | `100` | `34 800` |
+
+## Génération locale (EN / FR)
+
+```powershell
+# Résumé JSON des effectifs
+python tools/yokai.py summary --dir C:\chemin\vers\extracted
+
+# Export du catalogue complet (JSON ou Markdown, langue EN ou FR)
+python tools/yokai.py catalog --dir C:\chemin\vers\extracted --lang fr --format md
+
+# Calcul exact EXP (courbes 0..6, .ro 0x008A7868) et stats Lv.1..99 (0x003F08DC)
+python tools/yokai.py exp --level 50 --curve 0
+python tools/yokai.py stats --base1 30 --base99 280 --level 50 --iv1 8
+```

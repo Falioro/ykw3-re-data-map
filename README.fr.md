@@ -1,7 +1,7 @@
 # ykw3-re-data-map
 
 [![Tests](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml/badge.svg)](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml)
-[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](CHANGELOG.md)
+[![Release v1.1.0](https://img.shields.io/badge/release-v1.1.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
 
@@ -73,6 +73,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | `tools/rng.py` | Implémentations bit-à-bit `Lcg` (`0x0017DEE0`), `Xorshift128` (`0x00123240`/`0x00758D7C`), `Mt19937` (`0x002B1AA0`) |
 | `tools/yw_save.py` | **`YWCipher` bit-à-bit** (`head.yw`), **AES-128-CCM** pur stdlib (dérivation clé + déchiffrement `game1.yw` + parseur `0xFFFE`) et CRC-32 IEEE |
 | `tools/capsule.py` | Inspecter les machines Crank-a-kai, tables de lots, taux et tirages pondérés |
+| `tools/crank_predict.py` | Prédicteur CLI Crank-a-kai (74 pièces BBQ + Granval, `Xorshift128` `0x00518700`, mode `from-save`) |
 | `tools/battle_calc.py` | Modificateurs dégâts/précision 3×3 et parseurs `BTL_TURN_WAIT_TIME_INFO` / `BTL_FIELD_EFF_INFO` / `VALUE_INFO` |
 | `tools/yokai.py` | Résumer bases/params Yo-kai, évolutions, amitié, légendaires, cercles et auras |
 | `tools/busters_t.py` | Résumer missions Busters T (`97`), ruines (`14`), donjons (`48`), pièges, boss, équipements et variables |

@@ -12,3 +12,12 @@ Outil : [`tools/items_shops.py`](../tools/items_shops.py).
 | Récompenses système | `reward_config_0.01r.cfg.bin` | `REWARD_INFO_DATA` | `463` | `32` | `14 816` |
 | Friendbook (profils) | `friendbook_config_0.03.30.cfg.bin` | `FRIENDBOOK_ADDRESS_INFO` | `75` | `12` | `900` |
 | Différences régionales | [21-differences-en-fr.md](21-differences-en-fr.md) | `yw_a.fa` SHA-256 | Identique | — | EN `CTR-P-ALZP` vs FR `CTR-P-ALZF` (`93` o `.code` diff) |
+
+## Commandes CLI
+
+```powershell
+python tools/items_shops.py summary --dir C:\chemin\vers\extracted
+python tools/world_events.py summary --dir C:\chemin\vers\extracted
+python tools/minigames.py summary --dir C:\chemin\vers\extracted
+python tools/busters_t.py summary --dir C:\chemin\vers\extracted
+```

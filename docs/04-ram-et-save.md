@@ -49,3 +49,17 @@ Adresses enregistrées dans [`data/addresses.yml`](../data/addresses.yml) (secti
     - **`0x07`** (`55 104` o : Yo-kai / Médailles), `0x0B` (`5 224` o : Médallium), `0x0F` (`4 008` o : quêtes).
     - **`0x08`** (`2 916` o : `0x09` `268` + `0x0A` `2 624`) & **`0x1D`** (`2 916` o : `0x1E` `268` + `0x1F` `2 624`) : paires symétriques équipe 3×3 / état actif Nathan & Ariane.
     - `0x14` (`9 688` o : drapeaux / coffres), `0x2A` (`880` o : Build-a-Nyan / extras), et sections auxiliaires (`0x17`, `0x11`, `0x21`, `0x12`, `0x0E`, `0x0D`, `0x0C`, `0x22`, `0x29`, `0x15`, `0x20`).
+
+## 4. Structures internes vérifiées & CLI (`tools/yw_save.py`)
+
+- **En-tête `head.yw` déchiffré (`412` o)** : `0x00` magic `0xFFFE`, `0x0C` `header_seed_word` (`u32`), `0x10` `active_slot` (`u32`, `1..3`), `0x20 + (slot - 1) * 0xA8` : nom protagoniste 1 (UTF-8, `24` o), `+0x18` nom protagoniste 2 (UTF-8, `24` o), `+0x38` `slot_seed_word` (`u32`), `+0x40..+0x58` `6 × u32` (somme `& 0xFF` = nombre de pas de chauffe PRNG).
+- **Sections d'inventaire (pas uniforme de `12` o : `u16 flags, u16 qty, u32 item_crc32, u32 extra`)** :
+  - Nathan (`0x03`) : `0x04` (`620 × 12 = 7 440` o), `0x05` (`110 × 12 = 1 320` o), `0x06` (`160 × 12 = 1 920` o), `0x13` (`100 × 12 = 1 200` o), `0x32` (`16 × 12 = 192` o).
+  - Ariane (`0x18`) : `0x19` (`620 × 12`), `0x1A` (`110 × 12`), `0x1B` (`160 × 12`), `0x1C` (`100 × 12`).
+  - Busters T (`0x23`) : `0x24` (`48 × 12 = 576` o), `0x25` (`9 × 12 = 108` o), `0x26` (`4 × 12 = 48` o).
+- **Section `0x09` (`268` o, état actif Nathan)** : `+0x00` argent (`u32`, ex. `300` au démarrage), slots d'équipe pas `0x1C` (sentinelle vide `FF FF FF 00`).
+- **Utilisation CLI** :
+  ```powershell
+  python tools/yw_save.py inspect path/to/head.yw path/to/game1.yw --json
+  python tools/crank_predict.py from-save --head path/to/head.yw --game path/to/game1.yw
+  ```

@@ -278,13 +278,27 @@ def main(argv: list[str] | None = None) -> int:
         help="Path to tables.json",
     )
     parser.add_argument("--phase", type=int, default=None, help="Only validate tables of this phase")
+    parser.add_argument("--lang", choices=("en", "fr"), default="en", help="Localization suffix for yw_lg_<lang>.fa tables")
     parser.add_argument("--strict", action="store_true", help="Fail if any table in scope is missing")
     args = parser.parse_args(argv)
 
     spec_data = json.loads(args.spec.read_text(encoding="utf-8"))
-    tables = spec_data.get("tables", [])
+    raw_tables = spec_data.get("tables", [])
     if args.phase is not None:
-        tables = [t for t in tables if t.get("phase") == args.phase]
+        raw_tables = [t for t in raw_tables if t.get("phase") == args.phase]
+    tables: list[dict[str, Any]] = []
+    for t in raw_tables:
+        if args.lang != "en" and t.get("archive") == "yw_lg_en.fa":
+            tc = dict(t)
+            tc["archive"] = f"yw_lg_{args.lang}.fa"
+            tc["file"] = t["file"].replace("_en.cfg.bin", f"_{args.lang}.cfg.bin")
+            tc["archive_path"] = t["archive_path"].replace("_en.cfg.bin", f"_{args.lang}.cfg.bin")
+            # Translated strings differ in byte length between EN and FR; keep structural tag checks.
+            tc.pop("size", None)
+            tc.pop("string_table_offset", None)
+            tables.append(tc)
+        else:
+            tables.append(t)
 
     loaded: dict[str, tuple[bytes, list[dict[str, Any]]]] = {}
     resolved: dict[str, Path | None] = {}

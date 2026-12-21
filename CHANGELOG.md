@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — 2026-12-21 (Prédicteur Crank-a-kai, CLIs complets, parité FR & Release GitHub)
+- **`tools/crank_predict.py`** : prédicteur CLI Crank-a-kai (`74` pièces BBQ + Granval, `SaveXorshift128` `0x00518700`, sous-commandes `list-coins`, `predict`, `from-save`).
+- **`tools/yw_save.py`** : ajout CLI (`inspect`, `decrypt`) + décodeurs vérifiés (`parse_head_slots`, `get_section_payload`, `parse_inventory_section` pas `12` o).
+- **CLIs Phase 3–6 & Azahar** : ajout d'interfaces `argparse` dans `tools/yokai.py` (`summary`, `catalog --lang en|fr`, `exp`, `stats`), `tools/items_shops.py`, `tools/busters_t.py`, `tools/world_events.py`, `tools/minigames.py`, `tools/azahar_gdb.py` (`read-prng`, `read-mem`).
+- **`tools/validate.py`** : support `--lang en|fr` pour valider aussi `yw_lg_fr.fa` (`CTR-P-ALZF`).
+- **Docs approfondies** : `docs/04-ram-et-save.md` (structs `head.yw` + inventaire 12 o + section `0x09`), `docs/07-combat-formules-et-ia.md` (chaîne `base_dmg 0x00671514 → 0x0068FCEC`), `docs/18..20` (commandes CLI).
+- **CI & Tests** : `.github/workflows/test.yml` active désormais `python -m compileall -q tools tests` et `YKW3_RELEASE_CHECK=1` en permanence ; ajout de `tests/test_cli_and_crank.py` (`39/39` tests).
+
 ## 1.0.0 — 2026-12-20 (22/22 pages ✅ — zéro `[à confirmer]` restant)
 - `docs/01-romfs-arc0.md` (**✅**) : `ARC0::FindFile` (`0x001F4880..0x001F4A40`) prouve `ARC0+0x18` (`uint16 dir_count`) et `ARC0+0x1A` (`uint16 dir_hash_count = dir_count - 1`).
 - `docs/04-ram-et-save.md` & `tools/yw_save.py` (**✅**) : **déchiffrement bit-à-bit complet de `game1.yw` (`113 856` o)** en stdlib pure — dérivation de clé AES-128 depuis `head.yw` (`0x007615E0..0x00761660`), AES-128-CCM (`0x00352FE8`/`0x00353098`, `MAC_OK=True`), `YWCipher`, et parseur de l'arbre complet des **`46` sections `0xFFFE`** (`0x00000..0x1BC98`).

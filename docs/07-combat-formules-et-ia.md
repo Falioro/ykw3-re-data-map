@@ -14,7 +14,8 @@ Adresses vérifiées : [`data/addresses.yml`](../data/addresses.yml) (section `b
 
 | Sous-système | Adresse `.code` | Constantes `battle_variable_config` observées |
 |---|---|---|
-| Finalisation dégâts & garde | `0x0068FC40..0x0068FD0C` | Élémentaires `1.25 / 1.0 / 0.75` (`0x68FD3C..0x68FD44`), garde `0.5` (`0x68FEDC`) |
+| Dégâts bruts & compatibilité | `0x00671514`, `0x0068F860..0x0068F9CC` | `base_dmg` (`0x00671514`) → plage optionnelle (`0x0066FAFC`) → affinité (`0x0066F7EC` : `1.25 / 1.0 / 0.75` @ `0x68FD3C..0x68FD44`) |
+| Finalisation dégâts, crit & plancher | `0x0068FB40..0x0068FD0C` | Modificateurs talents/crit (`vmla.f32` @ `0x68FC5C`), garde `0.5` (`0x68FEDC`), plancher `1` PV (`moveq r4, #1` @ `0x68FCEC`) |
 | Précision / chances de toucher | `0x006906B0..0x00690798` | Bornes `98.0 / 5.0 / 75.0 / 98.0` (`0x69078C..0x690798`) |
 | Modificateurs Garde / Buffs | `0x00691580` | Facteurs `1.5 / 0.5 / 1.5 / 0.5 / 0.2` (`0x691624..0x691640`) |
 | Variance aléatoire des dégâts | `0x00691CE0` | Plage `90..110 %` (`0x691D5C..0x691D60`, `0x692394..0x692398`) |

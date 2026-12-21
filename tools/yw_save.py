@@ -20,8 +20,12 @@ Python 3.10+ stdlib uniquement.
 
 from __future__ import annotations
 
+import argparse
+import json
 import struct
 import zlib
+from pathlib import Path
+from typing import Any
 
 # Adresses vérifiées dans work/code.bin YKW3 (CTR-P-ALZP)
 AES_SBOX_ADDR = 0x008AD530
@@ -343,3 +347,111 @@ def inspect_save_header(buf: bytes) -> dict[str, int]:
         "word3": w3,
         "crc32": crc32_ieee(buf),
     }
+
+
+def _read_cstr_utf8(buf: bytes, off: int, max_len: int = 24) -> str:
+    chunk = buf[off : off + max_len]
+    nul = chunk.find(b"\x00")
+    if nul >= 0:
+        chunk = chunk[:nul]
+    return chunk.decode("utf-8", errors="replace")
+
+
+def parse_head_slots(head_plain: bytes) -> dict[str, Any]:
+    """Décode les champs vérifiés de `head.yw` déchiffré (`slot_idx @ 0x10`, noms UTF-8 `0x20` & `0x38`)."""
+    if len(head_plain) < 0xA8:
+        raise ValueError("head_plain too short (< 0xA8 bytes)")
+    w0 = struct.unpack_from("<I", head_plain, 0x0C)[0]
+    slot_idx = struct.unpack_from("<I", head_plain, 0x10)[0]
+    s = slot_idx - 1 if slot_idx != 0 else 0
+    base = 0x20 + s * 0xA8
+    return {
+        "header_seed_word": w0,
+        "active_slot": slot_idx,
+        "protagonist_1": _read_cstr_utf8(head_plain, base, 24),
+        "protagonist_2": _read_cstr_utf8(head_plain, base + 0x18, 24),
+        "slot_seed_word": struct.unpack_from("<I", head_plain, base + 0x38)[0],
+    }
+
+
+def get_section_payload(plain: bytes, sections: list[dict[str, int | bool]], section_id: int) -> bytes | None:
+    """Retourne les octets utiles d'une section `0xFFFE` donnée par son `id`."""
+    for s in sections:
+        if int(s["id"]) == section_id:
+            off = int(s["offset"]) + 8
+            sz = int(s["size"])
+            return plain[off : off + sz]
+    return None
+
+
+def parse_inventory_section(payload: bytes) -> list[dict[str, int]]:
+    """Décode les entrées non nulles (pas `12` o : `u16 flags, u16 qty, u32 item_crc32, u32 extra`)."""
+    if len(payload) % 12 != 0:
+        raise ValueError(f"Inventory payload size {len(payload)} is not a multiple of 12")
+    out: list[dict[str, int]] = []
+    for idx in range(len(payload) // 12):
+        flags, qty, item_crc, extra = struct.unpack_from("<HHII", payload, idx * 12)
+        if item_crc != 0 or qty != 0:
+            out.append({"slot": idx, "flags": flags, "qty": qty, "item_crc32": item_crc, "extra": extra})
+    return out
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description="Inspecteur et déchiffreur de sauvegardes Yo-kai Watch 3 (head.yw / game%d.yw)")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    p_insp = sub.add_parser("inspect", help="Déchiffre en mémoire et résume head.yw (+ optionnellement game1.yw)")
+    p_insp.add_argument("head", type=Path)
+    p_insp.add_argument("game", type=Path, nargs="?", default=None)
+    p_insp.add_argument("--json", action="store_true")
+
+    p_dec = sub.add_parser("decrypt", help="Déchiffre head.yw ou game1.yw vers un fichier local (hors dépôt Git)")
+    p_dec.add_argument("--head", required=True, type=Path)
+    p_dec.add_argument("--game", type=Path, default=None)
+    p_dec.add_argument("-o", "--output", required=True, type=Path)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _build_parser().parse_args(argv)
+    if args.cmd == "inspect":
+        head_plain = decrypt_head_yw(args.head.read_bytes())
+        result: dict[str, Any] = {"head": parse_head_slots(head_plain), "head_plain_bytes": len(head_plain)}
+        if args.game is not None:
+            game_plain = decrypt_game_yw(args.game.read_bytes(), head_plain)
+            secs = parse_save_sections(game_plain)
+            inv_counts: dict[str, int] = {}
+            for sid in (0x04, 0x05, 0x06, 0x13, 0x19, 0x1A, 0x1B, 0x1C):
+                pl = get_section_payload(game_plain, secs, sid)
+                if pl is not None and len(pl) % 12 == 0:
+                    inv_counts[f"0x{sid:02X}"] = len(parse_inventory_section(pl))
+            result["game"] = {
+                "plain_bytes": len(game_plain),
+                "section_count": len(secs),
+                "sections": [
+                    {"id": f"0x{int(s['id']):02X}", "offset": int(s["offset"]), "size": int(s["size"]), "container": bool(s["is_container"])}
+                    for s in secs
+                ],
+                "non_empty_inventory_slots": inv_counts,
+            }
+        if args.json:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+        else:
+            h = result["head"]
+            print(f"head.yw: slot={h['active_slot']} p1={h['protagonist_1']!r} p2={h['protagonist_2']!r} ({result['head_plain_bytes']} B)")
+            if "game" in result:
+                g = result["game"]
+                print(f"game.yw: {g['plain_bytes']} B, {g['section_count']} sections 0xFFFE, non-empty inv={g['non_empty_inventory_slots']}")
+        return 0
+
+    if args.cmd == "decrypt":
+        head_plain = decrypt_head_yw(args.head.read_bytes())
+        out_bytes = decrypt_game_yw(args.game.read_bytes(), head_plain) if args.game is not None else head_plain
+        args.output.write_bytes(out_bytes)
+        print(f"Wrote {len(out_bytes)} bytes to {args.output}")
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

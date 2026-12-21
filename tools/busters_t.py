@@ -5,7 +5,10 @@ Python 3.10+ stdlib uniquement.
 
 from __future__ import annotations
 
+import argparse
+import json
 import zlib
+from pathlib import Path
 from typing import Any
 
 try:
@@ -49,3 +52,27 @@ def parse_hackslash_vars(buf: bytes) -> dict[int, float]:
             v = cfgbin.node_values(buf, off, nf)
             out[int(v[0]) & 0xFFFFFFFF] = float(v[1])
     return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description="Inspecteur Busters T (missions, donjons, pièges, variables)")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    p_sum = sub.add_parser("summary", help="Résume les effectifs Busters T depuis un dossier extrait")
+    p_sum.add_argument("--dir", required=True, type=Path)
+    args = p.parse_args(argv)
+    if args.cmd == "summary":
+        d = args.dir
+        res = summarize_busters_t(
+            mission_buf=(d / "data/res/hackslash/mission/mission_5.00.33.cfg.bin").read_bytes(),
+            dungeon_buf=(d / "data/res/map/random/dungeon_5.00.43.cfg.bin").read_bytes(),
+            placement_buf=(d / "data/res/map/random/placementpattern_5.00.38.cfg.bin").read_bytes(),
+            boss_buf=(d / "data/res/hackslash/hackslash_boss_config_5.01.05.cfg.bin").read_bytes(),
+            item_buf=(d / "data/res/item/item_config_0.03.46.cfg.bin").read_bytes(),
+        )
+        print(json.dumps(res, indent=2))
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
