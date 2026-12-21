@@ -1,7 +1,7 @@
 # ykw3-re-data-map
 
 [![Tests](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml/badge.svg)](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml)
-[![Release v1.1.0](https://img.shields.io/badge/release-v1.1.0-blue.svg)](CHANGELOG.md)
+[![Release v1.2.0](https://img.shields.io/badge/release-v1.2.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
 
@@ -57,6 +57,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | 19 | [Catalogue Objets & Âmes](docs/19-catalogue-objets-et-ames.md) | Répartition exacte des `1 872` objets (`== item_text_en NOUN_INFO`) : Âmes, Consommables, Créatures, Équipements, Busters T | ✅ |
 | 20 | [Catalogue Boutiques & Fusions](docs/20-catalogue-boutiques-fusions.md) | Effectifs vérifiés : `84 == 84` boutiques, `another_shop` (`155`), `purchase_campaign` (`208`), `combine_config` (`111`), Friendbook (`75`) | ✅ |
 | 21 | [Différences EN vs FR](docs/21-differences-en-fr.md) | `CTR-P-ALZP` (`001D6800`) vs `CTR-P-ALZF` (`001D6900`) : `yw_a.fa` identique bit-à-bit, `93` o de diff `.code`, `3 032` assets localisés | ✅ |
+| 22 | [Comparaison multi-régions (6 SKUs)](docs/22-comparaison-roms-multi-regions.md) | EU `ALZP/ALZF/ALZD/ALZI/ALZS` + USA `ALZE` : `data/skus.json`, clustering REA v7.2.0, `ARC0+0x28..0x37`, carte de décalages US (`-0x10`), `98/98` tables sur 5 langues EU | ✅ |
 | 99 | [Impasses](docs/99-impasses.md) | Hypothèses réfutées (`yw3_a.fa` vs `yw_a.fa`, T2b `-0x0B` vs `-0x0A`, pas `XQ32`, HTTP 403 Mt. Wildwood) | — |
 
 ✅ prouvé · 🟡 partiel (points `[à confirmer]` ouverts) · ❌ inconnu
@@ -83,6 +84,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | `tools/minigames.py` | Résumer Tunnel sans fin (`97`), mini-jeux musicaux (`34`), loterie, grattage, QR (`2 228 + 256`) et mots de passe (`59`) |
 | `tools/items_shops.py` | Résumer les `1 872` objets, `111` fusions, `84` boutiques et le Médaillier |
 | `tools/azahar_gdb.py` | Client TCP GDB RSP minimal (stdlib) pour lire la RAM/PRNG en direct sur Azahar (`-g 24689`) |
+| `tools/rom_diff.py` | Inspecteur/comparateur multi-ROMs NCSD/NCCH/ExeFS/SMDH/RomFS/`ARC0` avec caviardage auto des chaînes SKU 16 o (`--redact`) |
 
 ## Démarrage rapide
 

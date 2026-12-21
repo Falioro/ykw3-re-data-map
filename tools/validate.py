@@ -77,9 +77,10 @@ def validate_table(
     errors: list[str] = []
     name = spec.get("file", "<unknown>")
 
-    if len(buf) != int(spec["size"]):
-        errors.append(f"{name}: size {len(buf)} != spec {spec['size']}")
-        return errors
+    if "size" in spec and spec["size"] is not None:
+        if len(buf) != int(spec["size"]):
+            errors.append(f"{name}: size {len(buf)} != spec {spec['size']}")
+            return errors
 
     if not cfgbin.has_footer(buf):
         errors.append(f"{name}: missing T2b footer (01 74 32 62 at -0x10)")
@@ -93,15 +94,16 @@ def validate_table(
     if hdr.nodes != int(spec["nodes"]):
         errors.append(f"{name}: nodes {hdr.nodes} != spec {spec['nodes']}")
 
-    spec_str_off = (
-        int(spec["string_table_offset"], 16)
-        if isinstance(spec["string_table_offset"], str)
-        else int(spec["string_table_offset"])
-    )
-    if hdr.string_table_offset != spec_str_off:
-        errors.append(
-            f"{name}: string_table_offset 0x{hdr.string_table_offset:X} != spec 0x{spec_str_off:X}"
+    if "string_table_offset" in spec and spec["string_table_offset"] is not None:
+        spec_str_off = (
+            int(spec["string_table_offset"], 16)
+            if isinstance(spec["string_table_offset"], str)
+            else int(spec["string_table_offset"])
         )
+        if hdr.string_table_offset != spec_str_off:
+            errors.append(
+                f"{name}: string_table_offset 0x{hdr.string_table_offset:X} != spec 0x{spec_str_off:X}"
+            )
 
     spec_str_sz = int(spec.get("string_table_size", hdr.string_table_size))
     if hdr.string_table_size != spec_str_sz:
@@ -278,7 +280,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Path to tables.json",
     )
     parser.add_argument("--phase", type=int, default=None, help="Only validate tables of this phase")
-    parser.add_argument("--lang", choices=("en", "fr"), default="en", help="Localization suffix for yw_lg_<lang>.fa tables")
+    parser.add_argument(
+        "--lang",
+        choices=("en", "fr", "de", "es", "it"),
+        default="en",
+        help="Localization suffix for yw_lg_<lang>.fa tables",
+    )
     parser.add_argument("--strict", action="store_true", help="Fail if any table in scope is missing")
     args = parser.parse_args(argv)
 
@@ -293,9 +300,11 @@ def main(argv: list[str] | None = None) -> int:
             tc["archive"] = f"yw_lg_{args.lang}.fa"
             tc["file"] = t["file"].replace("_en.cfg.bin", f"_{args.lang}.cfg.bin")
             tc["archive_path"] = t["archive_path"].replace("_en.cfg.bin", f"_{args.lang}.cfg.bin")
-            # Translated strings differ in byte length between EN and FR; keep structural tag checks.
+            # Translated strings differ in byte length between languages; keep structural tag checks.
             tc.pop("size", None)
             tc.pop("string_table_offset", None)
+            tc.pop("string_table_size", None)
+            tc.pop("node_walk_gap_bytes", None)
             tables.append(tc)
         else:
             tables.append(t)

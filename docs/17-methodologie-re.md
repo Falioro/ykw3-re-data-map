@@ -6,6 +6,7 @@
 - **Désassemblage ARM32 (`0x00100000`)** : `rizin` 0.9.1 (`-n -q -a arm -b 32 -m 0x00100000`).
 - **Cartographie automatique des constantes** : corrélation directe des empreintes CRC-32 de `battle_variable_config_0.01.cfg.bin` (`110/227` dans `.text`) et `hackslash_variable_config.cfg.bin` (`223/255` dans `.text`).
 - **Inspection dynamique optionnelle** : Azahar avec stub GDB (`-g 24689`) via [`tools/azahar_gdb.py`](../tools/azahar_gdb.py) (client RSP TCP pur stdlib).
+- **Comparaison multi-ROMs & passe REA v7.2.0** : [`tools/rom_diff.py`](../tools/rom_diff.py) automatise l'inspection NCSD/NCCH/ExHeader/ExeFS/SMDH/RomFS/`ARC0`, le diff `.code` (avec caviardage `--redact`) et la vérification locale de `data/addresses.yml` ; le serveur MCP `rea_rea` (`inspect_byte_entropy`, `inspect_file_strings`, `inspect_artifact`, `cluster_artifacts`, `compare_artifacts`) documente les empreintes et clusters inter-SKUs dans [22-comparaison-roms-multi-regions.md](22-comparaison-roms-multi-regions.md) et [`data/skus.json`](../data/skus.json).
 
 ## 2. Reproductibilité & hygiène
 

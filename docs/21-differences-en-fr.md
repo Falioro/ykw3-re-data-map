@@ -1,6 +1,6 @@
 # 21 — Différences mesurées : `CTR-P-ALZP` (EN) vs `CTR-P-ALZF` (FR)
 
-Comparaison octet par octet entre les deux dumps européens déchiffrés :
+Comparaison octet par octet entre les deux dumps européens déchiffrés (voir [22-comparaison-roms-multi-regions.md](22-comparaison-roms-multi-regions.md) pour la matrice complète des **6 SKUs** : EU EN/FR/DE/IT/ES + USA `CTR-P-ALZE`) :
 - **EN** : `Yo-Kai Watch 3 (Europe) (En,Fr,De,Es,It).3ds` (`4 294 967 296` o)
 - **FR** : `Yo-Kai Watch 3 (France).3ds` (`4 294 967 296` o)
 

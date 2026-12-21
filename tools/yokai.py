@@ -103,15 +103,15 @@ def compute_stat_linear(base_a: int, base_b: int, level: int, *, iv: int = 0) ->
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Inspecteur & calculateur Yo-kai Watch 3 (stats, EXP, catalogues EN/FR)")
+    p = argparse.ArgumentParser(description="Inspecteur & calculateur Yo-kai Watch 3 (stats, EXP, catalogues EN/FR/DE/ES/IT)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     p_sum = sub.add_parser("summary", help="Résume les effectifs Yo-kai depuis un dossier extrait")
     p_sum.add_argument("--dir", required=True, type=Path)
 
-    p_cat = sub.add_parser("catalog", help="Exporte le catalogue CHARA_BASE_YOKAI_INFO (+ noms EN/FR)")
+    p_cat = sub.add_parser("catalog", help="Exporte le catalogue CHARA_BASE_YOKAI_INFO (+ noms EN/FR/DE/ES/IT)")
     p_cat.add_argument("--dir", required=True, type=Path)
-    p_cat.add_argument("--lang", choices=("en", "fr"), default="en")
+    p_cat.add_argument("--lang", choices=("en", "fr", "de", "es", "it"), default="en")
     p_cat.add_argument("--limit", type=int, default=0, help="Limiter le nombre d'entrées (0 = toutes)")
     p_cat.add_argument("--format", choices=("json", "md"), default="json")
 

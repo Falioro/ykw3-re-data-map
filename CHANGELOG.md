@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — 2026-12-21 (Comparaison multi-régions des 6 ROMs EU/USA & passe REA v7.2.0)
+- **`docs/22-comparaison-roms-multi-regions.md` (**✅**)** & **`data/skus.json`** : cartographie complète des **6 SKUs `.3ds` déchiffrés** (`CTR-P-ALZP`, `ALZF`, `ALZD`, `ALZI`, `ALZS` + USA `ALZE`), preuves et clustering **REA v7.2.0** (`inspect_byte_entropy`, `inspect_file_strings`, `inspect_artifact`, `cluster_artifacts` `ev_aa034e92...`, `compare_artifacts` `ev_2f441a59...` / `ev_266d704b...`), décodage ARM32 du stub `0x00527420..0x00527443` (`sub r2, r1, #{1..4}`), carte de décalages `.text` EU→USA (`0`, `+0x04`, `+0x30`, `+0x0C`, `-0x10`), drapeau régional `.data 0x00905D5D`, et preuve d'identité bit-à-bit de tout le contenu interne `yw_a.fa` (`53 128` fichiers) et `yw_lg_en.fa` (`9 010` fichiers) entre EU EN et USA (seuls `16` o `ARC0+0x28..0x37` diffèrent).
+- **`tools/rom_diff.py`** : nouvel outil stdlib d'inspection et de comparaison multi-ROMs (NCSD/NCCH/ExeFS/SMDH/RomFS/`ARC0`, streaming SHA-256, vérification `data/addresses.yml`, caviardage automatique `--redact` des plages SKU 16 o).
+- **`tools/validate.py` & `tools/yokai.py`** : extension `--lang` à `en|fr|de|es|it` et correctif dans `validate_table` lorsqu'une table localisée omet `size` / `string_table_offset` / `string_table_size` / `node_walk_gap_bytes` (`98/98 --strict` validées sur les 5 langues EU).
+- **`docs/17-methodologie-re.md`**, **`docs/21-differences-en-fr.md`**, **`docs/99-impasses.md`** : renvois croisés et précision sur la limite Ghidra P0 Windows pour les wrappers ELF ARM32.
+- **`tests/test_rom_diff.py`** : tests synthétiques (`parse_smdh`, caviardage `diff_code_buffers`, schéma/hygiène `data/skus.json`, `validate_table` localisé) + test réel optionnel (`YKW3_ROMS_DIR`).
+
 ## 1.1.0 — 2026-12-21 (Prédicteur Crank-a-kai, CLIs complets, parité FR & Release GitHub)
 - **`tools/crank_predict.py`** : prédicteur CLI Crank-a-kai (`74` pièces BBQ + Granval, `SaveXorshift128` `0x00518700`, sous-commandes `list-coins`, `predict`, `from-save`).
 - **`tools/yw_save.py`** : ajout CLI (`inspect`, `decrypt`) + décodeurs vérifiés (`parse_head_slots`, `get_section_payload`, `parse_inventory_section` pas `12` o).

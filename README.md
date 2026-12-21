@@ -1,7 +1,7 @@
 # ykw3-re-data-map
 
 [![Tests](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml/badge.svg)](https://github.com/Falioro/ykw3-re-data-map/actions/workflows/test.yml)
-[![Release v1.1.0](https://img.shields.io/badge/release-v1.1.0-blue.svg)](CHANGELOG.md)
+[![Release v1.2.0](https://img.shields.io/badge/release-v1.2.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
 
@@ -59,6 +59,7 @@ this repository (see [LEGAL.md](LEGAL.md)).
 | 19 | [Items & Soul Gems Catalog](docs/19-catalogue-objets-et-ames.md) | Verified exact breakdown of all `1,872` items (`== item_text_en NOUN_INFO`): Souls, Consume, Creatures, Equipment, Busters T gear | ✅ |
 | 20 | [Shops & Fusions Catalog](docs/20-catalogue-boutiques-fusions.md) | Verified counts: `84 == 84` shops, `another_shop` (`155`), `purchase_campaign` (`208`), `combine_config` (`111`), Friendbook (`75`) | ✅ |
 | 21 | [EN vs FR Differences](docs/21-differences-en-fr.md) | `CTR-P-ALZP` (`001D6800`) vs `CTR-P-ALZF` (`001D6900`): `yw_a.fa` bit-identical SHA-256, `93` B `.code` diff, `3,032` localized assets | ✅ |
+| 22 | [Multi-Region Comparison (6 SKUs)](docs/22-comparaison-roms-multi-regions.md) | EU `ALZP/ALZF/ALZD/ALZI/ALZS` + USA `ALZE`: `data/skus.json`, REA v7.2.0 clustering, `ARC0+0x28..0x37` diff, US `.text` shift map (`-0x10`), `98/98` tables in 5 EU langs | ✅ |
 | 99 | [Dead Ends](docs/99-impasses.md) | Refuted hypotheses (`yw3_a.fa` vs `yw_a.fa`, T2b `-0x0B` vs `-0x0A`, `XQ32` strides, Mt. Wildwood HTTP 403) | — |
 
 ✅ proven · 🟡 partial (open `[à confirmer]` points) · ❌ unknown
@@ -85,6 +86,7 @@ this repository (see [LEGAL.md](LEGAL.md)).
 | `tools/minigames.py` | Summarize Hazy Lane (`97`), music games (`34`), lottery, scratch-off, QR (`2,228 + 256`), and passwords (`59`) |
 | `tools/items_shops.py` | Summarize all `1,872` items, `111` fusions, `84` shops, and Medallium counts |
 | `tools/azahar_gdb.py` | Minimal pure-stdlib TCP GDB RSP client for live Azahar (`-g 24689`) RAM/PRNG reads |
+| `tools/rom_diff.py` | Multi-ROM NCSD/NCCH/ExeFS/SMDH/RomFS/`ARC0` inspector & comparator with automatic 16 B SKU redaction (`--redact`) |
 
 ## Quick Start
 
