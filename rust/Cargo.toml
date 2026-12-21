@@ -1,0 +1,13 @@
+[package]
+name = "ykw3"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust CLI mirror of ykw3-re-data-map tools (Yo-kai Watch 3, Nintendo 3DS)"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+crc32fast = "1"
+encoding_rs = "0.8"
+serde_json = "1"
+sha2 = "0.10"

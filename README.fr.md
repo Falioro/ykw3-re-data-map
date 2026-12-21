@@ -86,6 +86,43 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | `tools/azahar_gdb.py` | Client TCP GDB RSP minimal (stdlib) pour lire la RAM/PRNG en direct sur Azahar (`-g 24689`) |
 | `tools/rom_diff.py` | Inspecteur/comparateur multi-ROMs NCSD/NCCH/ExeFS/SMDH/RomFS/`ARC0` avec caviardage auto des chaînes SKU 16 o (`--redact`) |
 
+## Miroir CLI Rust (`rust/` — `ykw3`)
+
+Un miroir autonome en Rust pur des 19 outils Python est disponible dans
+[`rust/`](rust/), sans dépendance Python à l'exécution (incluant AES-128-CCM
+pur Rust FIPS 197 + RFC 3610, comparateur multi-ROMs SHA-256, extracteur RomFS
+IVFC Level-3 et client TCP GDB RSP natif) et vérifié par tests différentiels
+Rust vs Python (`cargo test`). `tools/` et `tests/` restent intacts.
+
+| Outil Python | Sous-commande Rust |
+|---|---|
+| `tools/l5cc.py` | `ykw3 l5cc <input> [-o <out>]` |
+| `tools/lzss.py` | `ykw3 lzss <rom> [-o <out>] [--compressed-out <file>]` |
+| `tools/romfs_extract.py` | `ykw3 romfs <rom> [--list \| --pattern <glob>]` |
+| `tools/arc0_extract.py` | `ykw3 arc0 --archive <fa> [--list \| --name <path>]` |
+| `tools/cfgbin.py` | `ykw3 cfgbin <path> [--tags] [--dump N]` |
+| `tools/xq.py` | `ykw3 xq <file.xq/.pck/.xc>` |
+| `tools/validate.py` | `ykw3 validate --dir <dir> [--phase N] [--lang LG] [--strict]` |
+| `tools/rng.py` | `ykw3 rng {lcg\|xorshift\|mt19937} [--seed N] [--count N]` |
+| `tools/yw_save.py` | `ykw3 save {inspect\|decrypt} ...` |
+| `tools/capsule.py` | `ykw3 capsule [--machine-cfg F] [--prize-cfg F]` |
+| `tools/crank_predict.py` | `ykw3 crank-predict {list-coins\|predict\|from-save} ...` |
+| `tools/battle_calc.py` | `ykw3 battle-calc --base N [--elem F] [--guard] [--crit]` |
+| `tools/yokai.py` | `ykw3 yokai {summary\|catalog\|exp\|stats} ...` |
+| `tools/busters_t.py` | `ykw3 busters-t --dir <dir>` |
+| `tools/world_events.py` | `ykw3 world-events --dir <dir>` |
+| `tools/minigames.py` | `ykw3 minigames --dir <dir>` |
+| `tools/items_shops.py` | `ykw3 items-shops --dir <dir>` |
+| `tools/azahar_gdb.py` | `ykw3 azahar-gdb {read-prng\|read-mem} ...` |
+| `tools/rom_diff.py` | `ykw3 rom-diff {inspect\|compare} ...` |
+
+```powershell
+cd rust
+cargo build --release
+cargo test            # tests unitaires + parité différentielle Rust vs Python
+cargo clippy --all-targets -- -D warnings
+```
+
 ## Démarrage rapide
 
 ```powershell
