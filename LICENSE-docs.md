@@ -26,6 +26,6 @@ selon les conditions suivantes :
   des conditions légales ou des mesures techniques qui restreindraient autrui
   d'utiliser le contenu tel que la licence le permet.
 
-Le code de `tools/` et `tests/` est sous licence MIT — voir [LICENSE](LICENSE).
+Le code de `tools/`, `tests/` et `rust/` est sous licence MIT — voir [LICENSE](LICENSE).
 Les noms de jeux, marques et personnages cités restent la propriété de leurs
 détenteurs respectifs et ne sont pas couverts par cette licence.

@@ -1,8 +1,9 @@
 [package]
 name = "ykw3"
-version = "0.1.0"
+version = "1.3.0"
 edition = "2021"
 license = "MIT"
+repository = "https://github.com/Falioro/ykw3-re-data-map"
 description = "Pure-Rust CLI mirror of ykw3-re-data-map tools (Yo-kai Watch 3, Nintendo 3DS)"
 
 [dependencies]
