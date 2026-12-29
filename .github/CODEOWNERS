@@ -1,0 +1,10 @@
+# Code owners are automatically requested for review on matching pull requests.
+# Syntax: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+# The last matching pattern takes precedence.
+
+*                   @Falioro
+
+# Examples — uncomment and adapt:
+# /.github/         @Falioro
+# /docs/            @Falioro
+# /tools/           @Falioro

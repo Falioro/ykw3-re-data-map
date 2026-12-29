@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 — 2026-12-29 (Pack collaboration & sécurité `github-project-blueprint`)
+- **Pack collaboration & sécurité** : ajout de `SECURITY.md`, `.github/CODEOWNERS`, `.github/PULL_REQUEST_TEMPLATE.md` et `.github/ISSUE_TEMPLATE/{bug_report.yml,feature_request.yml,config.yml}`.
+- **Hygiène `.gitignore`** : ajout des motifs d'exclusion `.env` / `.env.*`.
+
 ## 1.3.0 — 2026-12-22 (Miroir CLI Rust pur `ykw3` & harmonisation écosystème)
 - **Miroir CLI Rust pur `ykw3` (`rust/`)** : binaire autonome sans dépendance Python reproduisant les `19` outils Python (`l5cc`, `lzss`, `romfs`, `arc0`, `cfgbin`, `xq`, `validate`, `rng`, `save` avec AES-128-CCM FIPS 197 + RFC 3610 pur Rust, `capsule`, `crank-predict`, `battle-calc`, `yokai`, `busters-t`, `world-events`, `minigames`, `items-shops`, `azahar-gdb` TCP RSP natif, `rom-diff` SHA-256 multi-ROM).
 - **Tests & CI** : suite de parité différentielle Rust vs Python (`rust/tests/parity.rs`) et job CI `rust` sur Ubuntu + Windows (`cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`).
