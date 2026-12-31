@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     labels: ["dependencies"]
     commit-message:
       prefix: "ci"
@@ -14,10 +14,13 @@ updates:
   - package-ecosystem: "cargo"
     directory: "/rust"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     labels: ["dependencies", "rust"]
     commit-message:
       prefix: "chore(rust)"
     groups:
       cargo-deps:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "sha2"
+        versions: [">= 0.11.0"]
